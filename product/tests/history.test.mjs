@@ -40,6 +40,12 @@ test('stores only chart values and supported public source fields', () => {
   assert.equal(snapshot.fileName, undefined);
 });
 
+test('does not persist reports marked as current-session-only', () => {
+  const storage = memoryStorage();
+  assert.throws(() => saveReport({ ...input, ephemeral: true }, storage), /текущей сессии/);
+  assert.deepEqual(readHistory(storage), []);
+});
+
 test('ignores damaged history and propagates storage failures for the UI', () => {
   assert.deepEqual(readHistory(memoryStorage('{bad json')), []);
   const storage = { ...memoryStorage(), setItem: () => { throw Error('Storage is full'); } };

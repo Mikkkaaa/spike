@@ -91,6 +91,15 @@
               >Импорт CSV</label
             ><input id="csv-file" type="file" accept=".csv,text/csv" />
           </div>
+          <section id="wordstat-panel" class="wordstat-panel" hidden aria-labelledby="wordstat-title">
+            <h3 id="wordstat-title">Получить данные из Вордстата</h3>
+            <p class="hint">В запросе к пилоту передаются поисковая фраза и период. Не вводите персональные данные. Для авторизации Telegram передаёт подписанные данные пользователя приложению Spike.</p>
+            <p class="hint">Запросы выполняются через локальный сервер. Ключ API остаётся на вашем компьютере.</p>
+            <label class="wordstat-phrase" for="wordstat-phrase">Поисковая фраза</label>
+            <input id="wordstat-phrase" maxlength="200" autocomplete="off" />
+            <div class="actions"><button id="wordstat-load" class="button button-secondary" type="button">Загрузить из Вордстата</button></div>
+            <p id="wordstat-status" class="hint" role="status" aria-live="polite">Для периодов доступна история только по 7 октября 2026 года.</p>
+          </section>
           <p class="hint">
             CSV: <code>date,value</code>. Неделя начинается в понедельник, месяц
             — первого числа. Все периоды должны идти подряд.
@@ -146,7 +155,7 @@
             <div class="save-row">
               <button id="save-open" class="button button-primary" disabled>
                 Сохранить отчёт</button
-              ><span>Ничего не сохранится без вашего действия</span>
+              ><span id="save-note">Ничего не сохранится без вашего действия</span>
             </div>
           </article>
           <div class="chart-card">

@@ -3,6 +3,8 @@
 from pathlib import Path
 from shutil import copyfile, rmtree
 from tempfile import TemporaryDirectory
+import os
+import re
 
 PRODUCT = Path(__file__).resolve().parent
 BRAND = PRODUCT.parent / "shared" / "brand"
@@ -14,6 +16,7 @@ APP_FILES = (
     "src/analysis.mjs",
     "src/csv.mjs",
     "src/history.mjs",
+    "src/wordstat-config.mjs",
     "src/styles.css",
     "examples/public.csv",
     "examples/public.json",
@@ -34,6 +37,9 @@ BRAND_FILES = (
 
 
 def build():
+    endpoint = os.environ.get("WORDSTAT_ENDPOINT", "")
+    if endpoint and not re.fullmatch(r"https://functions\.yandexcloud\.net/[a-z0-9]{20}", endpoint):
+        raise SystemExit("WORDSTAT_ENDPOINT must be one exact HTTPS Yandex Cloud Functions endpoint.")
     if OUTPUT.is_symlink() or (OUTPUT.exists() and not (OUTPUT / ".nojekyll").is_file()):
         raise SystemExit(f"Move the existing directory before building: {OUTPUT}")
 
@@ -48,6 +54,8 @@ def build():
                 built_path = "./brand/" if name == "index.html" else "../brand/"
                 content = source.read_text(encoding="utf-8")
                 target.write_text(content.replace(shared_path, built_path), encoding="utf-8")
+            elif name == "src/wordstat-config.mjs":
+                target.write_text(f'export const WORDSTAT_ENDPOINT = {endpoint!r};\n', encoding="utf-8")
             else:
                 copyfile(source, target)
 

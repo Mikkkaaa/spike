@@ -1,6 +1,7 @@
 import { analyze, buildSummary, findHistoricalSignals } from "./analysis.mjs";
 import { findGaps, parseCSV } from "./csv.mjs";
 import { readHistory, saveReport, deleteReport } from "./history.mjs";
+import { WORDSTAT_ENDPOINT } from "./wordstat-config.mjs";
 
 const $ = (id) => document.getElementById(id);
 let rows = [];
@@ -10,6 +11,7 @@ let loadToken = 0;
 let currentResult = null;
 let currentSourceLabel = "";
 let activeReportId = null;
+let wordstatPendingToken = null;
 let toastTimer;
 let telegramBackHandler = null;
 
@@ -73,9 +75,76 @@ function setBusy(busy) {
   $("example-btn").disabled = busy;
   $("csv-file").disabled = busy;
   $("cadence").disabled = busy;
+  $("start-date").disabled = busy;
+  $("end-date").disabled = busy;
+  if ($("wordstat-phrase")) $("wordstat-phrase").disabled = busy;
+  if ($("wordstat-load")) $("wordstat-load").disabled = busy;
   if (busy) $("source-label").textContent = "Загружается…";
   else if (!rows.length) $("source-label").textContent = "Источник не выбран";
 }
+
+async function initWordstat() {
+  if (WORDSTAT_ENDPOINT) {
+    if (window.Telegram?.WebApp?.initData) $("wordstat-panel").hidden = false;
+    return;
+  }
+  if (location.protocol !== "http:" || location.hostname !== "127.0.0.1") return;
+  try {
+    const response = await fetch("/api/health", { headers: { Accept: "application/json" } });
+    const payload = response.ok ? await response.json() : null;
+    if (payload?.available === true) $("wordstat-panel").hidden = false;
+  } catch {
+    // Static hosting has no local proxy; keep the optional control hidden.
+  }
+}
+
+$("wordstat-load").addEventListener("click", async () => {
+  const phrase = $("wordstat-phrase").value.trim();
+  if (!phrase) {
+    $("wordstat-status").textContent = "Введите поисковую фразу.";
+    $("wordstat-phrase").focus();
+    return;
+  }
+  const start = $("start-date").value;
+  const end = $("end-date").value;
+  if (!start || !end) {
+    $("wordstat-status").textContent = "Укажите первый и последний период кампании.";
+    return;
+  }
+  const selectedCadence = $("cadence").value;
+  const token = beginLoad();
+  wordstatPendingToken = token;
+  // beginLoad resets the CSV campaign selection; restore the captured range
+  // while the request is pending so failures are directly retryable.
+  $("start-date").value = start;
+  $("end-date").value = end;
+  $("wordstat-status").textContent = "Запрашиваем данные…";
+  try {
+    const endpoint = WORDSTAT_ENDPOINT || "/api/wordstat";
+    const initData = WORDSTAT_ENDPOINT ? window.Telegram?.WebApp?.initData : "";
+    if (WORDSTAT_ENDPOINT && !initData) throw new Error("Откройте приложение из Telegram.");
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", ...(initData ? { "X-Telegram-Init-Data": initData } : {}) },
+      body: JSON.stringify({ phrase, cadence: selectedCadence, start, end }),
+      ...(WORDSTAT_ENDPOINT ? { credentials: "omit", redirect: "error" } : {}),
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || "Не удалось получить данные Вордстата.");
+    if (token !== loadToken) return;
+    const csv = `date,value\n${payload.rows.map((row) => `${row.date},${row.value}`).join("\n")}`;
+    load(csv, { source: "Яндекс Вордстат", title: phrase, unit: "запросов", campaignStart: start, campaignEnd: end, ephemeral: Boolean(WORDSTAT_ENDPOINT) }, `Вордстат · ${phrase}`, selectedCadence);
+    $("wordstat-status").textContent = "Данные загружены.";
+  } catch (error) {
+    if (token === loadToken) {
+      setError(error.message);
+      $("wordstat-status").textContent = error.message;
+    }
+  } finally {
+    if (wordstatPendingToken === token) wordstatPendingToken = null;
+    endLoad(token);
+  }
+});
 
 function beginLoad() {
   const token = ++loadToken;
@@ -152,7 +221,10 @@ function render() {
       summaryUnit,
     );
     $("copy-summary").disabled = false;
-    $("save-open").disabled = false;
+    $("save-open").disabled = metadata.ephemeral === true;
+    $("save-note").textContent = metadata.ephemeral === true
+      ? "Данные запроса доступны только в этой сессии и не сохраняются в историю."
+      : "Ничего не сохранится без вашего действия";
     $("result-jump").hidden = false;
     drawChart(result, start, end);
   } catch (error) {
@@ -329,6 +401,7 @@ $("start-date").addEventListener("change", render);
 $("end-date").addEventListener("change", render);
 
 function initTelegram() {
+  if (WORDSTAT_ENDPOINT) initWordstat();
   if (!window.Telegram?.WebApp) return;
   const app = window.Telegram.WebApp;
   if (!app.initData && (!app.platform || app.platform === "unknown")) return;
@@ -462,6 +535,8 @@ function renderHistory() {
 }
 
 function reopenReport(report) {
+  if (wordstatPendingToken === loadToken) $("wordstat-status").textContent = "Открыт сохранённый отчёт.";
+  wordstatPendingToken = null;
   ++loadToken;
   rows = report.rows.map((row) => ({ date: row.date, value: row.value }));
   cadence = report.cadence;
@@ -497,9 +572,10 @@ $("save-open").addEventListener("click", () => {
 });
 $("save-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!rows.length || !currentResult) return;
+  if (!rows.length || !currentResult || metadata.ephemeral === true) return;
   try {
     const saved = saveReport({
+      ephemeral: metadata.ephemeral === true,
       name: $("report-name").value,
       rows,
       cadence,
@@ -550,6 +626,6 @@ $("copy-summary").addEventListener("click", async () => {
 });
 
 renderHistory();
-
-window.addEventListener("load", initTelegram, { once: true });
+if (!WORDSTAT_ENDPOINT) initWordstat();
 if (document.readyState === "complete") initTelegram();
+else window.addEventListener("load", initTelegram, { once: true });

@@ -471,6 +471,37 @@ select:focus-visible {
 .date-hint {
   margin: 8px 0 0;
 }
+.wordstat-panel {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff12;
+}
+.wordstat-panel h3 {
+  margin: 0 0 7px;
+  font-size: 13px;
+}
+.wordstat-panel .hint {
+  margin: 7px 0 10px;
+}
+.wordstat-phrase {
+  display: block;
+  color: #9ba5bb;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+#wordstat-phrase {
+  width: min(100%, 440px);
+  min-height: 38px;
+  margin-bottom: 10px;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid #343d56;
+  border-radius: 5px;
+  padding: 8px;
+}
+.wordstat-panel [role="status"] {
+  min-height: 1em;
+}
 .lead-small {
   color: var(--muted);
   font-size: 12px;
