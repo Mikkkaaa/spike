@@ -1,0 +1,10 @@
+{
+  "title": "BB-8 и трейлер «Пробуждения силы»",
+  "source": "Google Trends · CC BY 4.0",
+  "sourceUrl": "https://github.com/GoogleTrends/data/blob/44ce5e8cdb786b6bd5257dd5e9ea6af58fcffe16/20190503_StarWarsmonthly.csv",
+  "unit": "пункты индекса",
+  "campaignStart": "2015-10-01",
+  "campaignEnd": "2015-11-01",
+  "description": "Месячный индекс интереса к BB-8. Финальный трейлер вышел 19 октября 2015 года. Выбранное окно охватывает октябрь и ноябрь. Регион в CSV не указан.",
+  "cadence": "monthly"
+}
