@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0B1020" />
+    <title>Spike — эффект рекламы</title>
+    <link
+      rel="icon"
+      href="../shared/brand/logo/spike-icon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="../shared/brand/tokens.css" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script async src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <a class="brand" href="./"
+          ><img src="../shared/brand/logo/spike-mark-dark-bg.svg" alt="" /><span
+            >SPIKE</span
+          ></a
+        ><span class="local-tag"><i></i> данные на устройстве</span>
+      </header>
+      <section class="intro">
+        <p class="eyebrow">АНАЛИЗ ПОИСКОВОГО СПРОСА</p>
+        <h1>Реклама<br />дала <em>всплеск?</em></h1>
+        <p class="lead">
+          Сравните динамику запросов до и после запуска кампании. Загрузите CSV
+          или начните с публичного примера.
+        </p>
+      </section>
+      <nav class="tabs" role="tablist" aria-label="Разделы Spike">
+        <button
+          id="tab-analysis"
+          role="tab"
+          aria-controls="view-analysis"
+          aria-selected="true"
+          tabindex="0"
+        >
+          Анализ
+        </button>
+        <button
+          id="tab-radar"
+          role="tab"
+          aria-controls="view-radar"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Радар
+        </button>
+        <button
+          id="tab-history"
+          role="tab"
+          aria-controls="view-history"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          История <span id="history-count">0</span>
+        </button>
+      </nav>
+      <section
+        id="view-analysis"
+        role="tabpanel"
+        aria-labelledby="tab-analysis"
+      >
+        <section class="panel controls" aria-labelledby="data-title">
+          <div class="section-head">
+            <div>
+              <p class="step">ШАГ 01 · ДАННЫЕ</p>
+              <h2 id="data-title">Выберите источник</h2>
+            </div>
+            <span id="source-label" class="source-label"
+              >Источник не выбран</span
+            >
+          </div>
+          <label class="mode-label"
+            >Шаг данных<select id="cadence">
+              <option value="week">Неделя</option>
+              <option value="month">Месяц</option>
+            </select></label
+          >
+          <div class="actions">
+            <button id="example-btn" class="button button-primary">
+              Открыть пример <span>↗</span></button
+            ><label class="button button-secondary" for="csv-file"
+              >Импорт CSV</label
+            ><input id="csv-file" type="file" accept=".csv,text/csv" />
+          </div>
+          <p class="hint">
+            CSV: <code>date,value</code>. Неделя начинается в понедельник, месяц
+            — первого числа. Все периоды должны идти подряд.
+          </p>
+          <div class="dates">
+            <label>Первый период<input id="start-date" type="date" /></label
+            ><label>Последний период<input id="end-date" type="date" /></label>
+          </div>
+          <p class="hint date-hint">
+            Выбранные даты обозначают включённые начала периодов.
+          </p>
+          <div id="error" class="error" role="alert" hidden></div>
+          <div id="quality" class="quality" aria-live="polite">
+            Добавьте данные или откройте пример, чтобы увидеть анализ.
+          </div>
+          <div id="provenance" class="provenance"></div>
+        </section>
+        <section class="results">
+          <div class="section-head">
+            <div>
+              <p class="step">ШАГ 02 · РЕЗУЛЬТАТ</p>
+              <h2>Изменение спроса</h2>
+            </div>
+            <span id="period-label" class="source-label"></span>
+          </div>
+          <div class="metrics">
+            <article class="metric">
+              <span>ОТКЛОНЕНИЕ</span><strong id="deviation">—</strong
+              ><small id="percent">—</small>
+            </article>
+            <article class="metric">
+              <span>СРЕДНЕЕ В КАМПАНИЮ</span><strong id="actual">—</strong
+              ><small id="period-unit">на период</small>
+            </article>
+            <article class="metric">
+              <span>БАЗОВЫЙ УРОВЕНЬ</span><strong id="baseline">—</strong
+              ><small>среднее до кампании</small>
+            </article>
+          </div>
+          <button id="result-jump" class="result-jump" hidden>
+            К результату ↓
+          </button>
+          <article class="insight-card summary-card">
+            <div class="section-head">
+              <h3>Краткий вывод</h3>
+              <button id="copy-summary" class="text-button" disabled>
+                Копировать
+              </button>
+            </div>
+            <p id="report-summary" aria-live="polite">
+              Загрузите данные, чтобы получить сводку.
+            </p>
+            <div class="save-row">
+              <button id="save-open" class="button button-primary" disabled>
+                Сохранить отчёт</button
+              ><span>Ничего не сохранится без вашего действия</span>
+            </div>
+          </article>
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>СПРОС ПО ПЕРИОДАМ</span
+              ><span class="legend"
+                ><i class="actual-dot"></i>Факт
+                <i class="base-dot"></i>База</span
+              >
+            </div>
+            <div
+              id="chart"
+              class="chart"
+              role="group"
+              aria-label="График спроса по периодам"
+            ></div>
+            <div id="chart-detail" class="chart-detail" aria-live="polite">
+              Наведите, коснитесь или выберите точку графика
+            </div>
+            <div class="chart-foot">
+              <span>До кампании</span><span>Кампания</span>
+            </div>
+          </div>
+          <p class="caveat">
+            <b>Это оценка, а не доказательство причинности.</b> На спрос влияют
+            сезонность, конкуренты и другие события. База — среднее периодов до
+            кампании, минимум 4 периода.
+          </p>
+        </section>
+      </section>
+      <section
+        id="view-radar"
+        role="tabpanel"
+        aria-labelledby="tab-radar"
+        hidden
+      >
+        <section class="panel radar-panel">
+          <p class="step">АНАЛИЗ ИСТОРИИ</p>
+          <div class="section-head">
+            <h2>Исторический радар</h2>
+            <span id="radar-count" class="source-label">—</span>
+          </div>
+          <p class="lead-small">
+            Здесь отмечены точки, где значение на 30% или больше выше среднего
+            за четыре предыдущих периода. Это проверка загруженной истории,
+            автоматического мониторинга нет.
+          </p>
+          <ul id="radar-list">
+            <li>
+              Загрузите данные на вкладке «Анализ», чтобы проверить историю.
+            </li>
+          </ul>
+        </section>
+      </section>
+      <section
+        id="view-history"
+        role="tabpanel"
+        aria-labelledby="tab-history"
+        hidden
+      >
+        <section class="panel">
+          <p class="step">ТОЛЬКО НА ЭТОМ УСТРОЙСТВЕ</p>
+          <div class="section-head">
+            <div>
+              <h2>Сохранённые отчёты</h2>
+              <p class="lead-small">
+                Исходный CSV не сохраняется. Удаление отчёта удаляет его из
+                истории этого браузера.
+              </p>
+            </div>
+          </div>
+          <div id="history-list" class="history-list">
+            <div class="empty-state">
+              Здесь появятся отчёты, которые вы сохраните вручную.
+            </div>
+          </div>
+        </section>
+      </section>
+      <dialog id="save-dialog">
+        <form id="save-form">
+          <p class="step">СОХРАНЕНИЕ НА УСТРОЙСТВЕ</p>
+          <h2>Назовите отчёт</h2>
+          <label for="report-name">Название</label
+          ><input
+            id="report-name"
+            maxlength="80"
+            required
+            placeholder="Например, запуск весенней кампании"
+          />
+          <div id="save-error" class="error" role="alert" hidden></div>
+          <p class="dialog-note">
+            Сохранятся даты и числовой ряд. CSV-файл и его имя не сохраняются.
+          </p>
+          <div class="dialog-actions">
+            <button
+              id="save-cancel"
+              type="button"
+              class="button button-secondary"
+            >
+              Отмена</button
+            ><button
+              id="save-confirm"
+              type="submit"
+              class="button button-primary"
+            >
+              Сохранить
+            </button>
+          </div>
+        </form>
+      </dialog>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <footer>
+        <span>SPIKE</span
+        ><span id="unit-label">единица измерения: запросы</span>
+      </footer>
+    </main>
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>

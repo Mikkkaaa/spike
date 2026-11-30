@@ -1,0 +1,68 @@
+"""Build the public Spike Mini App from an explicit file list."""
+
+from pathlib import Path
+from shutil import copyfile, rmtree
+from tempfile import TemporaryDirectory
+
+PRODUCT = Path(__file__).resolve().parent
+BRAND = PRODUCT.parent / "shared" / "brand"
+OUTPUT = PRODUCT / "dist"
+
+APP_FILES = (
+    "index.html",
+    "src/app.mjs",
+    "src/analysis.mjs",
+    "src/csv.mjs",
+    "src/history.mjs",
+    "src/styles.css",
+    "examples/public.csv",
+    "examples/public.json",
+    "examples/README.md",
+)
+
+BRAND_FILES = (
+    "tokens.css",
+    "logo/spike-icon.svg",
+    "logo/spike-mark-dark-bg.svg",
+    "fonts/Inter-Regular.ttf",
+    "fonts/Inter-SemiBold.ttf",
+    "fonts/Inter-Bold.ttf",
+    "fonts/Inter-LICENSE.txt",
+    "fonts/JetBrainsMono-Medium.ttf",
+    "fonts/JetBrainsMono-OFL.txt",
+)
+
+
+def build():
+    if OUTPUT.is_symlink() or (OUTPUT.exists() and not (OUTPUT / ".nojekyll").is_file()):
+        raise SystemExit(f"Move the existing directory before building: {OUTPUT}")
+
+    with TemporaryDirectory(dir=PRODUCT, prefix=".build-") as folder:
+        stage = Path(folder) / "site"
+        for name in APP_FILES:
+            source = PRODUCT / name
+            target = stage / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if name in {"index.html", "src/styles.css"}:
+                shared_path = "../shared/brand/" if name == "index.html" else "../../shared/brand/"
+                built_path = "./brand/" if name == "index.html" else "../brand/"
+                content = source.read_text(encoding="utf-8")
+                target.write_text(content.replace(shared_path, built_path), encoding="utf-8")
+            else:
+                copyfile(source, target)
+
+        for name in BRAND_FILES:
+            target = stage / "brand" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            copyfile(BRAND / name, target)
+
+        (stage / ".nojekyll").touch()
+        if OUTPUT.exists():
+            rmtree(OUTPUT)
+        stage.rename(OUTPUT)
+
+    print(f"Built {OUTPUT}")
+
+
+if __name__ == "__main__":
+    build()
