@@ -13,6 +13,11 @@ OUTPUT = PRODUCT / "dist"
 APP_FILES = (
     "index.html",
     "src/app.mjs",
+    "src/placements.mjs",
+    "src/placement-import.mjs",
+    "src/open-placements.mjs",
+    "src/campaigns.mjs",
+    "src/campaign-data.mjs",
     "src/analysis.mjs",
     "src/csv.mjs",
     "src/history.mjs",
@@ -20,6 +25,7 @@ APP_FILES = (
     "src/styles.css",
     "examples/public.csv",
     "examples/public.json",
+    "examples/admonitor-open-cards.csv",
     "examples/README.md",
 )
 

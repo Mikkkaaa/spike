@@ -1,5 +1,5 @@
 export function parseCSV(text, cadence = null) {
-  const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+  const lines = text.replace(/^\uFEFF/, '').trim().split(/\r\n|[\n\r]/);
   if (lines.length < 2 || lines[0].trim().toLowerCase() !== 'date,value') throw new Error('CSV должен содержать заголовок date,value и строки данных.');
   const byDate = new Map();
   let dates = [];
@@ -36,4 +36,31 @@ export function findGaps(rows, cadence = 'week') {
     else cursor.setUTCDate(cursor.getUTCDate() + 7);
   }
   return gaps;
+}
+
+const WORDSTAT_MONTHS = new Map([
+  ['январь', '01'], ['февраль', '02'], ['март', '03'], ['апрель', '04'],
+  ['май', '05'], ['июнь', '06'], ['июль', '07'], ['август', '08'],
+  ['сентябрь', '09'], ['октябрь', '10'], ['ноябрь', '11'], ['декабрь', '12'],
+]);
+
+export function isWordstatMonthlyCSV(text) {
+  const header = String(text).replace(/^\uFEFF/, '').split(/\r\n|[\n\r]/, 1)[0].split(';').map((field) => field.trim().toLocaleLowerCase('ru-RU'));
+  return header[0] === 'период' && header[1] === 'число запросов';
+}
+
+export function parseWordstatMonthlyCSV(text) {
+  const lines = String(text).replace(/^\uFEFF/, '').trim().split(/\r\n|[\n\r]/);
+  if (!isWordstatMonthlyCSV(lines[0] || '')) throw new Error('Вордстат CSV должен содержать столбцы «Период;Число запросов».');
+  const rows = ['date,value'];
+  for (let index = 1; index < lines.length; index += 1) {
+    if (!lines[index].trim()) continue;
+    const [period, rawValue] = lines[index].split(';').map((field) => field.trim());
+    const match = /^(\p{L}+)\s+(\d{4})$/u.exec(period || '');
+    const month = match && WORDSTAT_MONTHS.get(match[1].toLocaleLowerCase('ru-RU'));
+    const valueText = (rawValue || '').replace(/\s/gu, '');
+    if (!month || !match || !/^\d+$/.test(valueText)) throw new Error(`Строка ${index + 1}: ожидаются месяц и год, затем целое число запросов.`);
+    rows.push(`${match[2]}-${month}-01,${Number(valueText)}`);
+  }
+  return parseCSV(rows.join('\n'), 'month');
 }

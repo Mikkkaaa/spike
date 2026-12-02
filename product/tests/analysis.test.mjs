@@ -61,3 +61,19 @@ test('marks increases after a zero comparison base as unscorable, not infinite',
 test('requires campaign dates to match recorded period boundaries',()=>{
  const rows=parseCSV(weeks);assert.throws(()=>analyze(rows,'2025-02-04','2025-02-10'),/совпадать с началом периода/);
 });
+
+test('imports Russian monthly Wordstat CSV with BOM, semicolons, grouped counts, and extra fields', async () => {
+ const { isWordstatMonthlyCSV, parseWordstatMonthlyCSV } = await import('../src/csv.mjs');
+ const text = '\uFEFFПериод;Число запросов;Доля от всех запросов, %;Динамика\rсентябрь 2026;150 039;0,00129;\rоктябрь 2026;33 104;0,00031;';
+ assert.equal(isWordstatMonthlyCSV(text), true);
+ assert.deepEqual(parseWordstatMonthlyCSV(text), [
+  { date: '2026-09-01', value: 150039 },
+  { date: '2026-10-01', value: 33104 },
+ ]);
+});
+
+test('rejects malformed monthly Wordstat CSV without relaxing date,value parsing', async () => {
+ const { parseWordstatMonthlyCSV } = await import('../src/csv.mjs');
+ assert.throws(() => parseWordstatMonthlyCSV('Период;Число запросов\nсентябрь 2026;150 тыс.'), /целое число/);
+ assert.throws(() => parseCSV('date,value\n2026-09-01,150 039', 'month'), /неотрицательным числом/);
+});
