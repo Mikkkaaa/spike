@@ -246,6 +246,13 @@ select:focus-visible {
   opacity: 0;
   pointer-events: none;
 }
+#placement-csv {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
 .hint {
   margin: 12px 0 18px;
   color: #929cb3;
@@ -835,6 +842,10 @@ footer {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
+.placement-import:has(#placement-csv:focus-visible) label[for="placement-csv"] {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
 .button-primary {
   color: #0b1020;
 }
@@ -1139,6 +1150,19 @@ footer {
 }
 .manual-data[open] summary {
   margin-bottom: 14px;
+}
+.placement-import {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff12;
+}
+.placement-import summary {
+  cursor: pointer;
+  color: var(--placement-link);
+  font-size: 12px;
+}
+.placement-import[open] summary {
+  margin-bottom: 10px;
 }
 @media (max-width: 600px) {
   .placements-search-row .button {

@@ -84,6 +84,11 @@
               <button class="button button-secondary" type="submit">Найти</button>
             </div>
           </form>
+          <div class="open-sample">
+            <button id="open-sample-btn" class="button button-secondary" type="button">Загрузить открытую выборку</button>
+            <p class="hint">20 ТВ-выходов пяти банков из открытых карточек AdMonitor. Попробуйте найти «ВТБ» или «Совкомбанк».</p>
+            <p id="open-sample-status" class="hint" role="status" aria-live="polite"></p>
+          </div>
           <p id="placements-status" class="hint" role="status" aria-live="polite">Введите название бренда для поиска в подборке.</p>
           <section id="campaign-picker" class="campaign-picker" hidden aria-labelledby="campaign-picker-title">
             <h3 id="campaign-picker-title">Кампании с подтверждённым стартом</h3>
@@ -92,6 +97,14 @@
           </section>
           <h3 id="placement-events-title" class="placement-events-title" hidden>Другие публичные события</h3>
           <ul id="placements-results" class="placements-results" aria-labelledby="placement-events-title"></ul>
+          <p id="placements-earliest" class="hint" hidden></p>
+          <details class="placement-import">
+            <summary>Добавить локальную выгрузку AdMonitor / Mediascope</summary>
+            <p class="hint">В памяти этой вкладки, без отправки. Записи добавляются только как эфиры и не создают подтверждённый старт кампании. CSV UTF-8 (может содержать BOM), с запятыми или точками с запятой и стандартными кавычками: <code>source,creative_id,brand,title,date,time,channel,city,url</code>. Дата — ГГГГ-ММ-ДД, время эфира — ЧЧ:ММ. Источник: AdMonitor или Mediascope; оригинальная HTTPS-ссылка должна вести на admonitor.ru или mediascope.net. Все поля обязательны. Повторные события учитываются один раз, эфир в другое время сохраняется отдельно.</p>
+            <label class="button button-secondary" for="placement-csv">Выбрать CSV</label>
+            <input id="placement-csv" type="file" accept=".csv,text/csv" />
+            <p id="placement-import-status" class="hint" role="status" aria-live="polite">Загружено записей: 0. Данные отражают только загруженные свидетельства.</p>
+          </details>
           <nav class="placement-sources" aria-label="Поиск размещений">
             <span>Искать размещения:</span>
             <a href="https://www.admonitor.ru/" target="_blank" rel="noreferrer">AdMonitor</a>

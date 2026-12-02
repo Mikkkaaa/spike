@@ -5,6 +5,8 @@ import { WORDSTAT_ENDPOINT } from "./wordstat-config.mjs";
 import { findPlacements } from "./placements.mjs";
 import { groupCampaigns, isCompleteWordstatRange } from "./campaigns.mjs";
 import { CAMPAIGN_DATA } from "./campaign-data.mjs";
+import { parsePlacementCSV, dedupeImportedPlacements, MAX_PLACEMENT_CSV_BYTES } from "./placement-import.mjs";
+import { OPEN_PLACEMENTS } from "./open-placements.mjs";
 
 const $ = (id) => document.getElementById(id);
 let rows = [];
@@ -18,6 +20,8 @@ let wordstatPendingToken = null;
 let toastTimer;
 let telegramBackHandler = null;
 let campaignMode = false;
+let importedPlacements = [];
+let openSampleLoading = false;
 
 const format = (value) =>
   new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 }).format(value);
@@ -462,9 +466,10 @@ $("placements-form").addEventListener("submit", (event) => {
   event.preventDefault();
   abandonCampaignSelection();
   const query = $("placements-query").value.trim();
-  const matches = findPlacements(query);
+  const matches = findPlacements(query, [...OPEN_PLACEMENTS, ...importedPlacements]);
   const results = $("placements-results");
   results.replaceChildren();
+  $("placements-earliest").hidden = true;
   $("placement-events-title").hidden = true;
   $("campaign-results").replaceChildren();
   $("campaign-picker").hidden = true;
@@ -503,7 +508,7 @@ $("placements-form").addEventListener("submit", (event) => {
     title.textContent = `${placement.brand} · ${placement.title}`;
     const meta = document.createElement("p");
     const date = new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${placement.date}T00:00:00Z`));
-    meta.textContent = `${date} · ${placementKinds[placement.kind] || placement.kind} · ${placement.platform}`;
+    meta.textContent = `${date} · ${placement.imported ? "Эфир из выгрузки" : placementKinds[placement.kind] || placement.kind} · ${placement.platform}`;
     item.append(title, meta);
     if (placement.details || placement.phrase) {
       const details = document.createElement("p");
@@ -524,6 +529,58 @@ $("placements-form").addEventListener("submit", (event) => {
     }
     item.append(source);
     results.append(item);
+  }
+  const loadedAirings = standaloneMatches.filter((item) => item.kind === "airing" && item.creativeId);
+  if (!campaigns.length && loadedAirings.length) {
+    const earliest = loadedAirings.reduce((a, b) => a.date < b.date ? a : b);
+    $("placements-earliest").textContent = `Самый ранний найденный эфир в загруженной подборке — ${formatEvidenceDate(earliest.date)}`;
+    $("placements-earliest").hidden = false;
+  }
+});
+
+$("placement-csv").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  try {
+    if (file.size > MAX_PLACEMENT_CSV_BYTES) throw new Error("Файл больше 2 МБ.");
+    const added = appendImportedPlacements(await file.text());
+    $("placements-status").textContent = `Импортировано новых записей: ${added.length}. Выполните поиск бренда, чтобы показать их.`;
+  } catch (error) {
+    $("placement-import-status").textContent = `Импорт отклонён: ${error.message} В подборке осталось ${importedPlacements.length} ранее загруженных записей.`;
+  }
+});
+
+function appendImportedPlacements(text) {
+  const parsed = parsePlacementCSV(text);
+  const added = dedupeImportedPlacements([...OPEN_PLACEMENTS, ...importedPlacements], parsed);
+  importedPlacements = [...importedPlacements, ...added];
+  $("placement-import-status").textContent = `Загружено записей: ${importedPlacements.length}. Данные отражают только загруженные свидетельства.`;
+  return added;
+}
+
+$("open-sample-btn").addEventListener("click", async () => {
+  if (openSampleLoading) return;
+  openSampleLoading = true;
+  const button = $("open-sample-btn");
+  button.disabled = true;
+  button.textContent = "Загружаем выборку…";
+  $("open-sample-status").textContent = "Загружаем 20 публичных эфиров…";
+  try {
+    const response = await fetch("./examples/admonitor-open-cards.csv", { headers: { Accept: "text/csv" } });
+    if (!response.ok) throw new Error("Не удалось загрузить открытую выборку.");
+    const added = appendImportedPlacements(await response.text());
+    $("open-sample-status").textContent = added.length
+      ? `Загружено новых эфиров: ${added.length}. Введите «ВТБ» или «Совкомбанк» для поиска.`
+      : "Эти эфиры уже загружены. Введите «ВТБ» или «Совкомбанк» для поиска.";
+    if ($("placements-query").value.trim() && $("campaign-report").hidden)
+      $("placements-form").requestSubmit();
+  } catch (error) {
+    $("open-sample-status").textContent = `Не удалось загрузить выборку: ${error.message} Нажмите кнопку, чтобы повторить.`;
+  } finally {
+    openSampleLoading = false;
+    button.disabled = false;
+    button.textContent = "Загрузить открытую выборку";
   }
 });
 
