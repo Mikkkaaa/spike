@@ -68,6 +68,51 @@
         role="tabpanel"
         aria-labelledby="tab-analysis"
       >
+        <section class="panel placements-panel" aria-labelledby="placements-title">
+          <div class="section-head">
+            <div>
+              <p class="step">ПУБЛИЧНЫЕ СВЕДЕНИЯ</p>
+              <h2 id="placements-title">Найти кампанию</h2>
+            </div>
+            <span class="source-label">ограниченная подборка</span>
+          </div>
+          <p class="lead-small">Найдите публичные сведения о рекламе бренда и сверьте их даты с периодом анализа.</p>
+          <form id="placements-form" class="placements-form" role="search">
+            <label for="placements-query">Бренд</label>
+            <div class="placements-search-row">
+              <input id="placements-query" type="search" maxlength="100" autocomplete="off" placeholder="Например, Т-Банк" />
+              <button class="button button-secondary" type="submit">Найти</button>
+            </div>
+          </form>
+          <p id="placements-status" class="hint" role="status" aria-live="polite">Введите название бренда для поиска в подборке.</p>
+          <section id="campaign-picker" class="campaign-picker" hidden aria-labelledby="campaign-picker-title">
+            <h3 id="campaign-picker-title">Кампании с подтверждённым стартом</h3>
+            <p class="hint">Выберите кампанию, чтобы открыть динамику спроса.</p>
+            <ul id="campaign-results" class="campaign-results"></ul>
+          </section>
+          <h3 id="placement-events-title" class="placement-events-title" hidden>Другие публичные события</h3>
+          <ul id="placements-results" class="placements-results" aria-labelledby="placement-events-title"></ul>
+          <nav class="placement-sources" aria-label="Поиск размещений">
+            <span>Искать размещения:</span>
+            <a href="https://www.admonitor.ru/" target="_blank" rel="noreferrer">AdMonitor</a>
+            <a href="https://tgstat.ru/search" target="_blank" rel="noreferrer">TGStat</a>
+            <a href="https://www.sostav.ru/" target="_blank" rel="noreferrer">Sostav</a>
+            <a href="https://adindex.ru/" target="_blank" rel="noreferrer">AdIndex</a>
+          </nav>
+          <nav class="placement-sources demand-source" aria-label="Поиск динамики спроса">
+            <span>Динамика спроса:</span>
+            <a href="https://wordstat.yandex.ru/" target="_blank" rel="noreferrer">Яндекс Вордстат</a>
+          </nav>
+        </section>
+        <section id="campaign-report" class="panel campaign-report" hidden aria-labelledby="campaign-report-title">
+          <p class="step">ОТЧЁТ ПО КАМПАНИИ</p>
+          <div class="section-head"><h2 id="campaign-report-title"></h2><span id="campaign-availability" class="source-label" role="status" aria-live="polite"></span></div>
+          <p id="campaign-range" class="lead-small"></p>
+          <p id="campaign-scope" class="hint"></p>
+          <p id="campaign-source" class="hint"></p>
+          <h3 class="campaign-events-title">События этой кампании</h3>
+          <ul id="campaign-events" class="campaign-events" aria-label="Связанные публичные события"></ul>
+        </section>
         <section class="panel controls" aria-labelledby="data-title">
           <div class="section-head">
             <div>
@@ -78,6 +123,8 @@
               >Источник не выбран</span
             >
           </div>
+          <details class="manual-data">
+            <summary>Загрузить свой ряд вручную</summary>
           <label class="mode-label"
             >Шаг данных<select id="cadence">
               <option value="week">Неделя</option>
@@ -91,9 +138,17 @@
               >Импорт CSV</label
             ><input id="csv-file" type="file" accept=".csv,text/csv" />
           </div>
+          <section id="wordstat-panel" class="wordstat-panel" hidden aria-labelledby="wordstat-title">
+            <h3 id="wordstat-title">Получить данные из Вордстата</h3>
+            <p class="hint">В запросе к пилоту передаются поисковая фраза и период. Не вводите персональные данные. Для авторизации Telegram передаёт подписанные данные пользователя приложению Spike.</p>
+            <p class="hint">Запросы выполняются через локальный сервер. Ключ API остаётся на вашем компьютере.</p>
+            <label class="wordstat-phrase" for="wordstat-phrase">Поисковая фраза</label>
+            <input id="wordstat-phrase" maxlength="200" autocomplete="off" />
+            <div class="actions"><button id="wordstat-load" class="button button-secondary" type="button">Загрузить из Вордстата</button></div>
+            <p id="wordstat-status" class="hint" role="status" aria-live="polite">Для периодов доступна история только по 7 октября 2026 года.</p>
+          </section>
           <p class="hint">
-            CSV: <code>date,value</code>. Неделя начинается в понедельник, месяц
-            — первого числа. Все периоды должны идти подряд.
+            Импортируйте Вордстат CSV с месячной динамикой (<code>Период;Число запросов</code>) или таблицу <code>date,value</code>. Неделя начинается в понедельник, месяц — первого числа. Все периоды должны идти подряд.
           </p>
           <div class="dates">
             <label>Первый период<input id="start-date" type="date" /></label
@@ -107,6 +162,7 @@
             Добавьте данные или откройте пример, чтобы увидеть анализ.
           </div>
           <div id="provenance" class="provenance"></div>
+          </details>
         </section>
         <section class="results">
           <div class="section-head">
@@ -146,7 +202,7 @@
             <div class="save-row">
               <button id="save-open" class="button button-primary" disabled>
                 Сохранить отчёт</button
-              ><span>Ничего не сохранится без вашего действия</span>
+              ><span id="save-note">Ничего не сохранится без вашего действия</span>
             </div>
           </article>
           <div class="chart-card">

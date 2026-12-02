@@ -61,6 +61,7 @@ export function readHistory(storage = globalThis.localStorage) {
 }
 
 export function saveReport(report, storage = globalThis.localStorage) {
+  if (report?.ephemeral === true) throw new Error('Этот отчёт доступен только в текущей сессии.');
   const entry = snapshot({
     ...report,
     id: globalThis.crypto.randomUUID(),

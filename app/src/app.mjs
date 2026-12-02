@@ -1,6 +1,10 @@
 import { analyze, buildSummary, findHistoricalSignals } from "./analysis.mjs";
-import { findGaps, parseCSV } from "./csv.mjs";
+import { findGaps, isWordstatMonthlyCSV, parseCSV, parseWordstatMonthlyCSV } from "./csv.mjs";
 import { readHistory, saveReport, deleteReport } from "./history.mjs";
+import { WORDSTAT_ENDPOINT } from "./wordstat-config.mjs";
+import { findPlacements } from "./placements.mjs";
+import { groupCampaigns, isCompleteWordstatRange } from "./campaigns.mjs";
+import { CAMPAIGN_DATA } from "./campaign-data.mjs";
 
 const $ = (id) => document.getElementById(id);
 let rows = [];
@@ -10,8 +14,10 @@ let loadToken = 0;
 let currentResult = null;
 let currentSourceLabel = "";
 let activeReportId = null;
+let wordstatPendingToken = null;
 let toastTimer;
 let telegramBackHandler = null;
+let campaignMode = false;
 
 const format = (value) =>
   new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 }).format(value);
@@ -63,6 +69,18 @@ function clearReport() {
   $("result-jump").hidden = true;
 }
 
+function clearCampaignContext() {
+  campaignMode = false;
+  $("campaign-report").hidden = true;
+  $("campaign-report-title").textContent = "";
+  $("campaign-availability").textContent = "";
+  $("campaign-range").textContent = "";
+  $("campaign-scope").textContent = "";
+  $("campaign-source").replaceChildren();
+  $("campaign-events").replaceChildren();
+  document.querySelectorAll(".campaign-choice").forEach((button) => button.setAttribute("aria-pressed", "false"));
+}
+
 function setError(message = "") {
   $("error").hidden = !message;
   $("error").textContent = message;
@@ -72,13 +90,86 @@ function setError(message = "") {
 function setBusy(busy) {
   $("example-btn").disabled = busy;
   $("csv-file").disabled = busy;
-  $("cadence").disabled = busy;
+  $("cadence").disabled = busy || campaignMode;
+  $("start-date").disabled = busy || campaignMode;
+  $("end-date").disabled = busy || campaignMode;
+  if ($("wordstat-phrase")) $("wordstat-phrase").disabled = busy;
+  if ($("wordstat-load")) $("wordstat-load").disabled = busy;
   if (busy) $("source-label").textContent = "Загружается…";
   else if (!rows.length) $("source-label").textContent = "Источник не выбран";
 }
 
-function beginLoad() {
+async function initWordstat() {
+  if (WORDSTAT_ENDPOINT) {
+    if (window.Telegram?.WebApp?.initData) $("wordstat-panel").hidden = false;
+    return;
+  }
+  if (location.protocol !== "http:" || location.hostname !== "127.0.0.1") return;
+  try {
+    const response = await fetch("/api/health", { headers: { Accept: "application/json" } });
+    const payload = response.ok ? await response.json() : null;
+    if (payload?.available === true) $("wordstat-panel").hidden = false;
+  } catch {
+    // Static hosting has no local proxy; keep the optional control hidden.
+  }
+}
+
+async function requestWordstat({ phrase, start, end, cadence: selectedCadence }) {
+  const endpoint = WORDSTAT_ENDPOINT || "/api/wordstat";
+  const initData = WORDSTAT_ENDPOINT ? window.Telegram?.WebApp?.initData : "";
+  if (WORDSTAT_ENDPOINT && !initData) throw new Error("Откройте приложение из Telegram.");
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json", ...(initData ? { "X-Telegram-Init-Data": initData } : {}) },
+    body: JSON.stringify({ phrase, cadence: selectedCadence, start, end }),
+    ...(WORDSTAT_ENDPOINT ? { credentials: "omit", redirect: "error" } : {}),
+  });
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error || "Не удалось получить данные Вордстата.");
+  return payload;
+}
+
+$("wordstat-load").addEventListener("click", async () => {
+  const phrase = $("wordstat-phrase").value.trim();
+  if (!phrase) {
+    $("wordstat-status").textContent = "Введите поисковую фразу.";
+    $("wordstat-phrase").focus();
+    return;
+  }
+  const start = $("start-date").value;
+  const end = $("end-date").value;
+  if (!start || !end) {
+    $("wordstat-status").textContent = "Укажите первый и последний период кампании.";
+    return;
+  }
+  const selectedCadence = $("cadence").value;
+  const token = beginLoad();
+  wordstatPendingToken = token;
+  // beginLoad resets the CSV campaign selection; restore the captured range
+  // while the request is pending so failures are directly retryable.
+  $("start-date").value = start;
+  $("end-date").value = end;
+  $("wordstat-status").textContent = "Запрашиваем данные…";
+  try {
+    const payload = await requestWordstat({ phrase, start, end, cadence: selectedCadence });
+    if (token !== loadToken) return;
+    const csv = `date,value\n${payload.rows.map((row) => `${row.date},${row.value}`).join("\n")}`;
+    load(csv, { source: "Яндекс Вордстат", title: phrase, unit: "запросов", campaignStart: start, campaignEnd: end, ephemeral: Boolean(WORDSTAT_ENDPOINT) }, `Вордстат · ${phrase}`, selectedCadence);
+    $("wordstat-status").textContent = "Данные загружены.";
+  } catch (error) {
+    if (token === loadToken) {
+      setError(error.message);
+      $("wordstat-status").textContent = error.message;
+    }
+  } finally {
+    if (wordstatPendingToken === token) wordstatPendingToken = null;
+    endLoad(token);
+  }
+});
+
+function beginLoad({ keepCampaign = false } = {}) {
   const token = ++loadToken;
+  if (!keepCampaign) clearCampaignContext();
   rows = [];
   metadata = {};
   clearResult();
@@ -90,12 +181,27 @@ function beginLoad() {
   return token;
 }
 
+function abandonCampaignSelection() {
+  if ($("campaign-report").hidden) return;
+  ++loadToken;
+  rows = [];
+  metadata = {};
+  clearResult();
+  clearReport();
+  clearCampaignContext();
+  $("source-label").textContent = "Источник не выбран";
+  $("start-date").value = "";
+  $("end-date").value = "";
+  setError();
+  setBusy(false);
+}
+
 function endLoad(token) {
   if (token === loadToken) setBusy(false);
 }
 
 function render() {
-  if (!rows.length) return;
+  if (!rows.length) return false;
 
   try {
     renderRadar();
@@ -119,7 +225,10 @@ function render() {
         : `${result.percent > 0 ? "+" : ""}${format(result.percent)}% к базовому уровню`;
     $("actual").textContent = format(result.actual);
     $("baseline").textContent = format(result.baseline);
-    $("period-label").textContent = `${prettyDate(start)} — ${prettyDate(end)}`;
+    const displayEnd = inclusivePeriodEnd(end, cadence);
+    $("period-label").textContent = metadata.campaignId
+      ? `${formatEvidenceDate(start)} — ${formatEvidenceDate(displayEnd)}`
+      : `${prettyDate(start)} — ${prettyDate(end)}`;
     $("unit-label").textContent =
       `единица измерения: ${metadata.unit || "запросы"}`;
     $("period-unit").textContent =
@@ -148,15 +257,20 @@ function render() {
       rows,
       result,
       start,
-      end,
+      displayEnd,
       summaryUnit,
     );
     $("copy-summary").disabled = false;
-    $("save-open").disabled = false;
+    $("save-open").disabled = metadata.ephemeral === true;
+    $("save-note").textContent = metadata.ephemeral === true
+      ? "Данные запроса доступны только в этой сессии и не сохраняются в историю."
+      : "Ничего не сохранится без вашего действия";
     $("result-jump").hidden = false;
     drawChart(result, start, end);
+    return true;
   } catch (error) {
     setError(error.message);
+    return false;
   }
 }
 
@@ -279,7 +393,7 @@ function load(
   $("source-label").textContent = label;
   $("start-date").value = metadata.campaignStart || rows.at(-1).date;
   $("end-date").value = metadata.campaignEnd || rows.at(-1).date;
-  render();
+  return render();
 }
 
 $("example-btn").addEventListener("click", async () => {
@@ -315,9 +429,18 @@ $("csv-file").addEventListener("change", async (event) => {
 
   const token = beginLoad();
   try {
-    const text = await file.text();
+    let text = await file.text();
     if (token !== loadToken) return;
-    load(text, {}, file.name, $("cadence").value);
+    let source = {};
+    let selectedCadence = $("cadence").value;
+    let label = file.name;
+    if (isWordstatMonthlyCSV(text)) {
+      text = `date,value\n${parseWordstatMonthlyCSV(text).map((row) => `${row.date},${row.value}`).join("\n")}`;
+      source = { source: "Яндекс Вордстат", title: "Импортированная месячная динамика", unit: "запросов", sourceUrl: "https://wordstat.yandex.ru/" };
+      selectedCadence = "month";
+      label = "Яндекс Вордстат";
+    }
+    load(text, source, label, selectedCadence);
   } catch (error) {
     if (token === loadToken) setError(error.message);
   } finally {
@@ -328,7 +451,221 @@ $("csv-file").addEventListener("change", async (event) => {
 $("start-date").addEventListener("change", render);
 $("end-date").addEventListener("change", render);
 
+const placementKinds = {
+  airing: "Фактический эфир",
+  launch: "Старт кампании",
+  post: "Опубликованный пост",
+  announcement: "Анонс",
+};
+
+$("placements-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  abandonCampaignSelection();
+  const query = $("placements-query").value.trim();
+  const matches = findPlacements(query);
+  const results = $("placements-results");
+  results.replaceChildren();
+  $("placement-events-title").hidden = true;
+  $("campaign-results").replaceChildren();
+  $("campaign-picker").hidden = true;
+  if (query.length < 2) {
+    $("placements-status").textContent = "Введите не менее двух символов.";
+    return;
+  }
+  if (!matches.length) {
+    $("placements-status").textContent = "В ограниченной подборке совпадений нет. Попробуйте другое написание или проверьте открытые источники ниже.";
+    return;
+  }
+  const campaigns = groupCampaigns(matches, CAMPAIGN_DATA);
+  if (campaigns.length) {
+    $("campaign-picker").hidden = false;
+    for (const campaign of campaigns) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "campaign-choice";
+      button.dataset.campaignId = campaign.id;
+      button.setAttribute("aria-pressed", "false");
+      button.textContent = campaign.launch.brand + " · " + campaign.launch.title + " · старт " + formatEvidenceDate(campaign.launch.date) + (campaign.cached ? " · сохранённый ряд доступен" : " · сохранённого ряда нет");
+      button.addEventListener("click", () => openCampaign(campaign));
+      item.append(button);
+      $("campaign-results").append(item);
+    }
+  }
+  const standaloneMatches = campaigns.length ? matches.filter((item) => !item.campaignId) : matches;
+  $("placement-events-title").hidden = standaloneMatches.length === 0;
+  $("placement-events-title").textContent = campaigns.length ? "Другие публичные события" : "Публичные сведения";
+  $("placements-status").textContent = `Найдено: ${matches.length}. Сначала показаны более поздние даты.`;
+  for (const placement of standaloneMatches) {
+    const item = document.createElement("li");
+    item.className = "placement-item";
+    const title = document.createElement("h3");
+    title.textContent = `${placement.brand} · ${placement.title}`;
+    const meta = document.createElement("p");
+    const date = new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${placement.date}T00:00:00Z`));
+    meta.textContent = `${date} · ${placementKinds[placement.kind] || placement.kind} · ${placement.platform}`;
+    item.append(title, meta);
+    if (placement.details || placement.phrase) {
+      const details = document.createElement("p");
+      details.textContent = [placement.details, placement.phrase && `Фраза: ${placement.phrase}`].filter(Boolean).join(" ");
+      item.append(details);
+    }
+    const source = document.createElement("p");
+    source.append(document.createTextNode(`Источник: ${placement.source} · `));
+    if (typeof placement.url === "string" && placement.url.startsWith("https://")) {
+      const link = document.createElement("a");
+      link.href = placement.url;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.textContent = "Проверить публикацию";
+      source.append(link);
+    } else {
+      source.append(document.createTextNode("ссылка не указана"));
+    }
+    item.append(source);
+    results.append(item);
+  }
+});
+
+function formatEvidenceDate(value) {
+  return new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(value + "T00:00:00Z"));
+}
+
+function inclusivePeriodEnd(value, selectedCadence) {
+  const date = new Date(value + "T00:00:00Z");
+  if (selectedCadence === "week") date.setUTCDate(date.getUTCDate() + 6);
+  else date.setUTCMonth(date.getUTCMonth() + 1, 0);
+  return date.toISOString().slice(0, 10);
+}
+
+function renderCampaignEvidence(campaign) {
+  const list = $("campaign-events");
+  list.replaceChildren();
+  for (const event of [campaign.launch, ...campaign.events]) {
+    const item = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = formatEvidenceDate(event.date) + " · " + (placementKinds[event.kind] || event.kind) + ": " + event.title;
+    item.append(title);
+    if (event.platform) {
+      const platform = document.createElement("p");
+      platform.textContent = event.platform;
+      item.append(platform);
+    }
+    if (event.details) {
+      const details = document.createElement("p");
+      details.textContent = event.details;
+      item.append(details);
+    }
+    if (event.url?.startsWith("https://")) {
+      const link = document.createElement("a");
+      link.href = event.url;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.textContent = "Источник: " + event.source;
+      item.append(link);
+    }
+    list.append(item);
+  }
+}
+
+async function openCampaign(campaign) {
+  campaignMode = true;
+  setBusy(false);
+  document.querySelectorAll(".campaign-choice").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.campaignId === campaign.id));
+  });
+  const { launch, demand, cached } = campaign;
+  $("campaign-report").hidden = false;
+  $("campaign-report-title").textContent = launch.brand + " · " + launch.title;
+  const start = demand?.start || launch.date;
+  const configuredEnd = demand?.end || launch.date;
+  const availableEnd = cached?.rows?.at(-1)?.date;
+  const end = availableEnd && availableEnd < configuredEnd ? availableEnd : configuredEnd;
+  const selectedCadence = demand?.cadence || (cached?.rows?.[0]?.date?.endsWith("-01") ? "month" : "week");
+  const displayEnd = inclusivePeriodEnd(end, selectedCadence);
+  $("campaign-range").textContent = demand
+    ? "Фраза «" + demand.phrase + "» · включительные периоды с " + formatEvidenceDate(start) + " по " + formatEvidenceDate(displayEnd) + " (" + (selectedCadence === "month" ? "месяцы целиком" : "недели целиком") + (end < configuredEnd ? "; ряд доступен только по " + formatEvidenceDate(end) : "") + ")."
+    : "Период запуска: " + start + ". Для кампании не задана поисковая фраза и диапазон спроса.";
+  if (demand?.cadence === "month" && launch.date.slice(0, 7) === start.slice(0, 7) && launch.date !== start) {
+    $("campaign-range").textContent += " Месячное значение включает весь календарный месяц, в том числе дни до старта " + formatEvidenceDate(launch.date) + ".";
+  }
+  if (cached?.coverageNote) $("campaign-range").textContent += " " + cached.coverageNote;
+  $("campaign-scope").textContent = cached
+    ? "Область данных: " + cached.region + "; " + cached.devices + ". Доступность: сохранённая проверенная выгрузка."
+    : "Область данных: все регионы и устройства. Доступность: сохранённого ряда нет.";
+  $("campaign-source").replaceChildren();
+  if (cached?.sourceUrl?.startsWith("https://")) {
+    const link = document.createElement("a");
+    link.href = cached.sourceUrl;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = "Открыть выбранный запрос в Яндекс Вордстате";
+    $("campaign-source").append(link);
+  } else {
+    $("campaign-source").textContent = "Источник динамики: Яндекс Вордстат.";
+  }
+  renderCampaignEvidence(campaign);
+  const token = beginLoad({ keepCampaign: true });
+  $("cadence").value = selectedCadence;
+  if (cached?.rows?.length) {
+    $("campaign-availability").textContent = "Загружаем сохранённый ряд…";
+    try {
+      const csv = "date,value\n" + cached.rows.map((row) => row.date + "," + row.value).join("\n");
+      const loaded = load(csv, { source: "Яндекс Вордстат", title: demand?.phrase || launch.title, unit: "запросов", sourceUrl: cached.sourceUrl, description: cached.region + " · " + cached.devices, campaignId: campaign.id, campaignStart: start, campaignEnd: end }, "Вордстат · " + (demand?.phrase || launch.title), selectedCadence);
+      if (loaded && currentResult && $("chart").firstElementChild) {
+        $("campaign-availability").textContent = "Динамика доступна.";
+      } else {
+        $("campaign-availability").textContent = "Сохранённый ряд не покрывает период отчёта.";
+      }
+    } catch (error) {
+      setError(error.message);
+      $("campaign-availability").textContent = "Сохранённый ряд не удалось прочитать.";
+    } finally { endLoad(token); }
+    return;
+  }
+  if (!demand) {
+    $("campaign-availability").textContent = "Нет данных и не задан диапазон для запроса.";
+    endLoad(token);
+    return;
+  }
+  if (!isCompleteWordstatRange(start, end, selectedCadence)) {
+    $("campaign-availability").textContent = "Нельзя запросить: нужны полные периоды не позднее 7 октября 2026 года.";
+    endLoad(token);
+    return;
+  }
+  const hasTelegramRuntime = Boolean(WORDSTAT_ENDPOINT && window.Telegram?.WebApp?.initData);
+  let localRuntime = false;
+  if (!WORDSTAT_ENDPOINT && location.protocol === "http:" && location.hostname === "127.0.0.1") {
+    try {
+      const response = await fetch("/api/health", { headers: { Accept: "application/json" } });
+      localRuntime = response.ok && (await response.json())?.available === true;
+    } catch { /* No local proxy is running. */ }
+  }
+  if (token !== loadToken) return;
+  if (!hasTelegramRuntime && !localRuntime) {
+    $("campaign-availability").textContent = "Недоступно: нет сохранённого ряда или настроенного Wordstat-прокси.";
+    endLoad(token);
+    return;
+  }
+  $("campaign-availability").textContent = "Загружаем динамику…";
+  try {
+    const payload = await requestWordstat({ phrase: demand.phrase, start, end, cadence: selectedCadence });
+    if (token !== loadToken) return;
+    const csv = "date,value\n" + payload.rows.map((row) => row.date + "," + row.value).join("\n");
+    const loaded = load(csv, { source: "Яндекс Вордстат", title: demand.phrase, unit: "запросов", campaignId: campaign.id, campaignStart: start, campaignEnd: end, ephemeral: Boolean(WORDSTAT_ENDPOINT) }, "Вордстат · " + demand.phrase, selectedCadence);
+    $("campaign-availability").textContent = loaded && currentResult && $("chart").firstElementChild
+      ? "Динамика загружена."
+      : "Данные не покрывают период отчёта.";
+  } catch (error) {
+    if (token === loadToken) {
+      setError(error.message);
+      $("campaign-availability").textContent = "Ошибка загрузки: " + error.message;
+    }
+  } finally { endLoad(token); }
+}
+
 function initTelegram() {
+  if (WORDSTAT_ENDPOINT) initWordstat();
   if (!window.Telegram?.WebApp) return;
   const app = window.Telegram.WebApp;
   if (!app.initData && (!app.platform || app.platform === "unknown")) return;
@@ -462,6 +799,9 @@ function renderHistory() {
 }
 
 function reopenReport(report) {
+  clearCampaignContext();
+  if (wordstatPendingToken === loadToken) $("wordstat-status").textContent = "Открыт сохранённый отчёт.";
+  wordstatPendingToken = null;
   ++loadToken;
   rows = report.rows.map((row) => ({ date: row.date, value: row.value }));
   cadence = report.cadence;
@@ -497,9 +837,10 @@ $("save-open").addEventListener("click", () => {
 });
 $("save-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!rows.length || !currentResult) return;
+  if (!rows.length || !currentResult || metadata.ephemeral === true) return;
   try {
     const saved = saveReport({
+      ephemeral: metadata.ephemeral === true,
       name: $("report-name").value,
       rows,
       cadence,
@@ -550,6 +891,6 @@ $("copy-summary").addEventListener("click", async () => {
 });
 
 renderHistory();
-
-window.addEventListener("load", initTelegram, { once: true });
+if (!WORDSTAT_ENDPOINT) initWordstat();
 if (document.readyState === "complete") initTelegram();
+else window.addEventListener("load", initTelegram, { once: true });
