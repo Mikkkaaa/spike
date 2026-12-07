@@ -7,8 +7,113 @@ import { groupCampaigns, isCompleteWordstatRange } from "./campaigns.mjs";
 import { CAMPAIGN_DATA } from "./campaign-data.mjs";
 import { parsePlacementCSV, dedupeImportedPlacements, MAX_PLACEMENT_CSV_BYTES } from "./placement-import.mjs";
 import { OPEN_PLACEMENTS } from "./open-placements.mjs";
+import { archiveReport, searchArchive } from "./archive.mjs";
 
 const $ = (id) => document.getElementById(id);
+let archiveSnapshot;
+let archiveRequest = 0;
+async function showArchive(query) {
+  const request = ++archiveRequest;
+  const list = $("archive-list");
+  list.replaceChildren();
+  $("archive-status").textContent = "Загружаем архив…";
+  try {
+    archiveSnapshot ??= fetch(new URL("../examples/campaign-archive.json", import.meta.url)).then(response => {
+      if (!response.ok) throw new Error();
+      return response.json();
+    });
+    const snapshot = await archiveSnapshot;
+    if (request !== archiveRequest) return;
+    const rows = searchArchive(snapshot.campaigns, query);
+    $("archive-status").textContent = `Найдено кампаний: ${rows.length} из ${snapshot.campaigns.length}. Проверено ${formatEvidenceDate(snapshot.reviewed_on)}.`;
+    for (const row of rows) {
+      const item = document.createElement("li");
+      item.className = "placement-item";
+      const title = document.createElement("h3");
+      title.textContent = row.brand + " · " + row.title;
+      const dates = document.createElement("p");
+      const end = row.end_status === "actual" ? " · Завершение по итогам" : " · Объявленное окончание";
+      dates.textContent = "Старт " + formatEvidenceDate(row.start_on) + (row.end_on ? end + " " + formatEvidenceDate(row.end_on) : "") + (row.channels.length ? " · " + row.channels.join(", ") : "");
+      item.append(title, dates);
+      for (const source of row.sources) {
+        const proof = document.createElement("p");
+        const link = document.createElement("a");
+        link.href = source.url;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        link.textContent = source.publisher + " · " + formatEvidenceDate(source.published_on);
+        proof.append(link, " — «" + source.evidence + "»");
+        item.append(proof);
+      }
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "campaign-choice";
+      button.dataset.campaignId = row.id;
+      button.textContent = "Открыть отчёт за неделю старта";
+      button.addEventListener("click", () => {
+        openCampaign(archiveReport(row));
+        $("campaign-report").scrollIntoView({block: "start"});
+      });
+      item.append(button);
+      list.append(item);
+    }
+  } catch {
+    if (request !== archiveRequest) return;
+    archiveSnapshot = undefined;
+    $("archive-status").textContent = "Не удалось загрузить архив. Повторите поиск.";
+  }
+}
+$("archive-panel").addEventListener("toggle", () => {
+  if ($("archive-panel").open && !archiveRequest) showArchive("");
+});
+$("archive-all").addEventListener("click", () => showArchive(""));
+let newsSnapshot;
+let newsRequest = 0;
+let newsQuery = "";
+
+async function showNews(query) {
+  newsQuery = query;
+  const request = ++newsRequest;
+  const list = $("news-list");
+  list.replaceChildren();
+  $("news-status").textContent = "Загружаем публикации…";
+  try {
+    newsSnapshot ??= fetch(new URL("../examples/news.json", import.meta.url)).then(response => {
+      if (!response.ok) throw new Error();
+      return response.json();
+    });
+    const snapshot = await newsSnapshot;
+    if (request !== newsRequest) return;
+    const normalize = value => value.toLocaleLowerCase("ru").replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, "");
+    const needle = normalize(query);
+    const rows = snapshot.articles.filter(row => !query || (needle && normalize(row.title).includes(needle)));
+    $("news-status").textContent = `Публикаций: ${rows.length}. Дата сбора: ${formatEvidenceDate(snapshot.collected_at.slice(0, 10))}.`;
+    for (const row of rows) {
+      const item = document.createElement("li");
+      item.className = "placement-item";
+      const link = document.createElement("a");
+      link.href = row.url;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.textContent = row.title;
+      const dates = document.createElement("p");
+      const start = row.reported_start_on
+        ? `Старт по сообщению издания — ${formatEvidenceDate(row.reported_start_on)} («${row.evidence}»).${row.year_from_publication ? " Год взят из даты публикации." : ""}`
+        : "Точная дата старта не извлечена.";
+      dates.textContent = `${row.source} · Опубликовано ${formatEvidenceDate(row.published_on)}. ${start}`;
+      item.append(link, dates);
+      list.append(item);
+    }
+  } catch {
+    if (request !== newsRequest) return;
+    newsSnapshot = undefined;
+    $("news-status").textContent = "Не удалось загрузить публикации. Повторите поиск.";
+  }
+}
+$("news-panel").addEventListener("toggle", () => {
+  if ($("news-panel").open && !newsRequest) showNews(newsQuery);
+});
+$("news-all").addEventListener("click", () => showNews(""));
 let rows = [];
 let metadata = {};
 let cadence = "week";
@@ -466,6 +571,15 @@ $("placements-form").addEventListener("submit", (event) => {
   event.preventDefault();
   abandonCampaignSelection();
   const query = $("placements-query").value.trim();
+  $("archive-panel").open = query.length >= 2;
+  showArchive(query.length >= 2 ? query : "");
+  if (query.length >= 2) {
+    $("news-panel").open = true;
+    showNews(query);
+  } else {
+    $("news-panel").open = false;
+    showNews("");
+  }
   const matches = findPlacements(query, [...OPEN_PLACEMENTS, ...importedPlacements]);
   const results = $("placements-results");
   results.replaceChildren();
@@ -478,7 +592,7 @@ $("placements-form").addEventListener("submit", (event) => {
     return;
   }
   if (!matches.length) {
-    $("placements-status").textContent = "В ограниченной подборке совпадений нет. Попробуйте другое написание или проверьте открытые источники ниже.";
+    $("placements-status").textContent = "В подборке кампаний и эфиров совпадений нет. Результаты по публикациям показаны отдельно ниже.";
     return;
   }
   const campaigns = groupCampaigns(matches, CAMPAIGN_DATA);
@@ -700,7 +814,9 @@ async function openCampaign(campaign) {
   }
   if (token !== loadToken) return;
   if (!hasTelegramRuntime && !localRuntime) {
-    $("campaign-availability").textContent = "Недоступно: нет сохранённого ряда или настроенного Wordstat-прокси.";
+    $("campaign-availability").textContent = location.hostname === "127.0.0.1" && !WORDSTAT_ENDPOINT
+      ? "Кампания найдена. Для графика настройте YANDEX_API_KEY и YANDEX_FOLDER_ID на локальном сервере."
+      : "Для этой кампании нет сохранённого ряда и настроенного доступа к Вордстату.";
     endLoad(token);
     return;
   }

@@ -98,6 +98,22 @@
           <h3 id="placement-events-title" class="placement-events-title" hidden>Другие публичные события</h3>
           <ul id="placements-results" class="placements-results" aria-labelledby="placement-events-title"></ul>
           <p id="placements-earliest" class="hint" hidden></p>
+          <details id="archive-panel" class="placement-import">
+            <summary>Архив кампаний с датой старта · Sostav и AdIndex</summary>
+            <p class="hint">Поиск по бренду, названию и каналу. Отчёт охватывает неделю запуска. При настроенном Вордстате открытие отчёта может отправить запрос.</p>
+            <button type="button" class="button button-secondary" id="archive-all">Показать весь архив</button>
+            <a href="./examples/campaign-archive.json" download>Скачать архив JSON</a>
+            <p id="archive-status" class="hint" role="status"></p>
+            <ul id="archive-list" class="placements-results"></ul>
+          </details>
+          <details id="news-panel" class="placement-import">
+            <summary>Публикации о рекламе · Sostav и AdIndex</summary>
+            <p class="hint">Поиск по заголовкам. Дата публикации и день запуска, указанный изданием, показаны отдельно. Для анализа проверьте оригинал.</p>
+            <button type="button" class="button button-secondary" id="news-all">Показать все публикации</button>
+            <a href="./examples/news.json" download>Скачать JSON</a>
+            <p id="news-status" class="hint" role="status"></p>
+            <ul id="news-list" class="placements-results"></ul>
+          </details>
           <details class="placement-import">
             <summary>Добавить локальную выгрузку AdMonitor / Mediascope</summary>
             <p class="hint">В памяти этой вкладки, без отправки. Записи добавляются только как эфиры и не создают подтверждённый старт кампании. CSV UTF-8 (может содержать BOM), с запятыми или точками с запятой и стандартными кавычками: <code>source,creative_id,brand,title,date,time,channel,city,url</code>. Дата — ГГГГ-ММ-ДД, время эфира — ЧЧ:ММ. Источник: AdMonitor или Mediascope; оригинальная HTTPS-ссылка должна вести на admonitor.ru или mediascope.net. Все поля обязательны. Повторные события учитываются один раз, эфир в другое время сохраняется отдельно.</p>
