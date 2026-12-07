@@ -41,7 +41,9 @@ export function createAppServer({ env = process.env, fetchImpl = fetch } = {}) {
     const host = req.headers.host;
     const origin = `http://${host}`;
     if (host !== `127.0.0.1:${server.address()?.port}` || (req.headers.origin && req.headers.origin !== origin)) return fail(res, 403, "Запрос разрешён только с этого локального адреса.");
-    if (req.url === "/api/health" && req.method === "GET") return json(res, 200, { available: true });
+    if (req.url === "/api/health" && req.method === "GET") return json(res, 200, {
+      available: Boolean(env.YANDEX_API_KEY && env.YANDEX_FOLDER_ID),
+    });
     if (req.url === "/api/wordstat" && req.method === "POST") {
       if (req.headers.origin !== origin) return fail(res, 403, "Для запроса Wordstat требуется тот же локальный origin.");
       if (!/^application\/json(?:\s*;|\s*$)/i.test(req.headers["content-type"] || "")) return fail(res, 415, "Ожидается JSON-запрос.");
