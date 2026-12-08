@@ -1,3 +1,5 @@
+import { creativeExample } from "./creative.mjs";
+import { getDemoReport, getCampaignNote } from "./demo-report.mjs";
 import { analyze, buildSummary, findHistoricalSignals } from "./analysis.mjs";
 import { findGaps, isWordstatMonthlyCSV, parseCSV, parseWordstatMonthlyCSV } from "./csv.mjs";
 import { readHistory, saveReport, deleteReport } from "./history.mjs";
@@ -7,66 +9,74 @@ import { groupCampaigns, isCompleteWordstatRange } from "./campaigns.mjs";
 import { CAMPAIGN_DATA } from "./campaign-data.mjs";
 import { parsePlacementCSV, dedupeImportedPlacements, MAX_PLACEMENT_CSV_BYTES } from "./placement-import.mjs";
 import { OPEN_PLACEMENTS } from "./open-placements.mjs";
-import { archiveReport, searchArchive } from "./archive.mjs";
+import { searchCampaigns } from "./search.mjs";
 
 const $ = (id) => document.getElementById(id);
 let archiveSnapshot;
 let archiveRequest = 0;
-async function showArchive(query) {
+async function searchAndRender(showAll = false) {
   const request = ++archiveRequest;
-  const list = $("archive-list");
-  list.replaceChildren();
-  $("archive-status").textContent = "Загружаем архив…";
+  const query = $("placements-query").value.trim();
+  abandonCampaignSelection();
+  $("campaign-results").replaceChildren();
+  $("campaign-picker").hidden = true;
+  showPlacementEvents(query);
+  newsQuery = query;
+  if ($("news-panel").open) showNews(query);
+  if (!showAll && query.length < 2) {
+    $("placements-status").textContent = query ? "Введите ещё один символ." : "Начните вводить название или выберите бренд выше.";
+    return;
+  }
+  $("placements-status").textContent = "Ищем кампании…";
+  let archive = [];
+  let failed = false;
   try {
     archiveSnapshot ??= fetch(new URL("../examples/campaign-archive.json", import.meta.url)).then(response => {
       if (!response.ok) throw new Error();
       return response.json();
     });
-    const snapshot = await archiveSnapshot;
-    if (request !== archiveRequest) return;
-    const rows = searchArchive(snapshot.campaigns, query);
-    $("archive-status").textContent = `Найдено кампаний: ${rows.length} из ${snapshot.campaigns.length}. Проверено ${formatEvidenceDate(snapshot.reviewed_on)}.`;
-    for (const row of rows) {
-      const item = document.createElement("li");
-      item.className = "placement-item";
-      const title = document.createElement("h3");
-      title.textContent = row.brand + " · " + row.title;
-      const dates = document.createElement("p");
-      const end = row.end_status === "actual" ? " · Завершение по итогам" : " · Объявленное окончание";
-      dates.textContent = "Старт " + formatEvidenceDate(row.start_on) + (row.end_on ? end + " " + formatEvidenceDate(row.end_on) : "") + (row.channels.length ? " · " + row.channels.join(", ") : "");
-      item.append(title, dates);
-      for (const source of row.sources) {
-        const proof = document.createElement("p");
-        const link = document.createElement("a");
-        link.href = source.url;
-        link.target = "_blank";
-        link.rel = "noreferrer";
-        link.textContent = source.publisher + " · " + formatEvidenceDate(source.published_on);
-        proof.append(link, " — «" + source.evidence + "»");
-        item.append(proof);
-      }
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "campaign-choice";
-      button.dataset.campaignId = row.id;
-      button.textContent = "Открыть отчёт за неделю старта";
-      button.addEventListener("click", () => {
-        openCampaign(archiveReport(row));
-        $("campaign-report").scrollIntoView({block: "start"});
-      });
-      item.append(button);
-      list.append(item);
-    }
+    archive = (await archiveSnapshot).campaigns;
   } catch {
     if (request !== archiveRequest) return;
     archiveSnapshot = undefined;
-    $("archive-status").textContent = "Не удалось загрузить архив. Повторите поиск.";
+    failed = true;
+  }
+  if (request !== archiveRequest) return;
+  const campaigns = searchCampaigns(groupCampaigns(OPEN_PLACEMENTS, CAMPAIGN_DATA), archive, query);
+  $("placements-status").textContent = [
+    campaigns.length ? `Найдено кампаний: ${campaigns.length}.` : "Кампаний по этому запросу не найдено. Попробуйте другое название.",
+    failed ? "Архив не загрузился. Повторите поиск." : "",
+  ].filter(Boolean).join(" ");
+  $("campaign-picker").hidden = !campaigns.length;
+  for (const campaign of campaigns) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "campaign-choice";
+    button.dataset.campaignId = campaign.id;
+    button.setAttribute("aria-pressed", "false");
+    button.textContent = campaign.launch.brand + " · " + campaign.launch.title + " · " + formatEvidenceDate(campaign.launch.date);
+    button.addEventListener("click", () => {
+      openCampaign(campaign);
+      $("campaign-report").scrollIntoView({block: "start"});
+    });
+    item.append(button);
+    $("campaign-results").append(item);
   }
 }
-$("archive-panel").addEventListener("toggle", () => {
-  if ($("archive-panel").open && !archiveRequest) showArchive("");
+$("placements-query").addEventListener("input", () => searchAndRender());
+$("placements-form").addEventListener("submit", event => {
+  event.preventDefault();
+  searchAndRender();
 });
-$("archive-all").addEventListener("click", () => showArchive(""));
+document.querySelectorAll("[data-search-brand]").forEach(button => button.addEventListener("click", () => {
+  $("placements-query").value = button.dataset.searchBrand;
+  searchAndRender();
+}));
+$("archive-all").addEventListener("click", () => {
+  $("placements-query").value = "";
+  searchAndRender(true);
+});
 let newsSnapshot;
 let newsRequest = 0;
 let newsQuery = "";
@@ -111,7 +121,7 @@ async function showNews(query) {
   }
 }
 $("news-panel").addEventListener("toggle", () => {
-  if ($("news-panel").open && !newsRequest) showNews(newsQuery);
+  if ($("news-panel").open) showNews(newsQuery);
 });
 $("news-all").addEventListener("click", () => showNews(""));
 let rows = [];
@@ -125,6 +135,7 @@ let wordstatPendingToken = null;
 let toastTimer;
 let telegramBackHandler = null;
 let campaignMode = false;
+let selectedCampaign = null;
 let importedPlacements = [];
 let openSampleLoading = false;
 
@@ -160,6 +171,8 @@ function clearResult() {
 }
 
 function clearReport() {
+  $("analysis-result").hidden = true;
+  $("radar-origin").textContent = "";
   for (const id of [
     "deviation",
     "percent",
@@ -179,6 +192,7 @@ function clearReport() {
 }
 
 function clearCampaignContext() {
+  selectedCampaign = null;
   campaignMode = false;
   $("campaign-report").hidden = true;
   $("campaign-report-title").textContent = "";
@@ -197,7 +211,8 @@ function setError(message = "") {
 }
 
 function setBusy(busy) {
-  $("example-btn").disabled = busy;
+  $("run-campaign").disabled = busy;
+  $("live-campaign").disabled = busy;
   $("csv-file").disabled = busy;
   $("cadence").disabled = busy || campaignMode;
   $("start-date").disabled = busy || campaignMode;
@@ -208,9 +223,15 @@ function setBusy(busy) {
   else if (!rows.length) $("source-label").textContent = "Источник не выбран";
 }
 
+function updateLiveAction() {
+  const demand = selectedCampaign?.demand;
+  $("live-campaign").hidden = $("wordstat-panel").hidden || !demand || !isCompleteWordstatRange(demand.start, demand.end, demand.cadence);
+}
+
 async function initWordstat() {
   if (WORDSTAT_ENDPOINT) {
     if (window.Telegram?.WebApp?.initData) $("wordstat-panel").hidden = false;
+    updateLiveAction();
     return;
   }
   if (location.protocol !== "http:" || location.hostname !== "127.0.0.1") return;
@@ -218,6 +239,7 @@ async function initWordstat() {
     const response = await fetch("/api/health", { headers: { Accept: "application/json" } });
     const payload = response.ok ? await response.json() : null;
     if (payload?.available === true) $("wordstat-panel").hidden = false;
+    updateLiveAction();
   } catch {
     // Static hosting has no local proxy; keep the optional control hidden.
   }
@@ -369,10 +391,19 @@ function render() {
       displayEnd,
       summaryUnit,
     );
+    const demo = metadata.demo === true;
+    const origin = demo ? "Демонстрационные данные · условные значения" : (metadata.source || "Данные пользователя");
+    $("result-kind").textContent = origin;
+    $("chart-series").textContent = demo ? "Демо" : "Значение";
+    $("radar-origin").textContent = origin;
+    $("campaign-commentary").hidden = !metadata.note;
+    $("campaign-commentary").textContent = metadata.note || "";
+    if (demo) $("report-summary").textContent = metadata.answer;
+    $("analysis-result").hidden = false;
     $("copy-summary").disabled = false;
     $("save-open").disabled = metadata.ephemeral === true;
     $("save-note").textContent = metadata.ephemeral === true
-      ? "Данные запроса доступны только в этой сессии и не сохраняются в историю."
+      ? (demo ? "Учебный график доступен в карточке этой кампании." : "Данные запроса доступны только в этой сессии и не сохраняются в историю.")
       : "Ничего не сохранится без вашего действия";
     $("result-jump").hidden = false;
     drawChart(result, start, end);
@@ -505,31 +536,6 @@ function load(
   return render();
 }
 
-$("example-btn").addEventListener("click", async () => {
-  const token = beginLoad();
-  try {
-    const [csvResponse, metadataResponse] = await Promise.all([
-      fetch("./examples/public.csv"),
-      fetch("./examples/public.json"),
-    ]);
-    if (token !== loadToken) return;
-    if (!csvResponse.ok || !metadataResponse.ok)
-      throw new Error("Не удалось загрузить публичный пример.");
-
-    const [text, sourceMetadata] = await Promise.all([
-      csvResponse.text(),
-      metadataResponse.json(),
-    ]);
-    if (token !== loadToken) return;
-    const selectedCadence =
-      sourceMetadata.cadence === "monthly" ? "month" : "week";
-    load(text, sourceMetadata, "Публичный пример", selectedCadence);
-  } catch (error) {
-    if (token === loadToken) setError(error.message);
-  } finally {
-    endLoad(token);
-  }
-});
 
 $("csv-file").addEventListener("change", async (event) => {
   const file = event.target.files[0];
@@ -567,54 +573,13 @@ const placementKinds = {
   announcement: "Анонс",
 };
 
-$("placements-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  abandonCampaignSelection();
-  const query = $("placements-query").value.trim();
-  $("archive-panel").open = query.length >= 2;
-  showArchive(query.length >= 2 ? query : "");
-  if (query.length >= 2) {
-    $("news-panel").open = true;
-    showNews(query);
-  } else {
-    $("news-panel").open = false;
-    showNews("");
-  }
-  const matches = findPlacements(query, [...OPEN_PLACEMENTS, ...importedPlacements]);
+function showPlacementEvents(query) {
+  const matches = query.length >= 2 ? findPlacements(query, [...OPEN_PLACEMENTS, ...importedPlacements]) : [];
+  const standaloneMatches = matches.filter(item => !item.campaignId);
   const results = $("placements-results");
   results.replaceChildren();
   $("placements-earliest").hidden = true;
-  $("placement-events-title").hidden = true;
-  $("campaign-results").replaceChildren();
-  $("campaign-picker").hidden = true;
-  if (query.length < 2) {
-    $("placements-status").textContent = "Введите не менее двух символов.";
-    return;
-  }
-  if (!matches.length) {
-    $("placements-status").textContent = "В подборке кампаний и эфиров совпадений нет. Результаты по публикациям показаны отдельно ниже.";
-    return;
-  }
-  const campaigns = groupCampaigns(matches, CAMPAIGN_DATA);
-  if (campaigns.length) {
-    $("campaign-picker").hidden = false;
-    for (const campaign of campaigns) {
-      const item = document.createElement("li");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "campaign-choice";
-      button.dataset.campaignId = campaign.id;
-      button.setAttribute("aria-pressed", "false");
-      button.textContent = campaign.launch.brand + " · " + campaign.launch.title + " · старт " + formatEvidenceDate(campaign.launch.date) + (campaign.cached ? " · сохранённый ряд доступен" : " · сохранённого ряда нет");
-      button.addEventListener("click", () => openCampaign(campaign));
-      item.append(button);
-      $("campaign-results").append(item);
-    }
-  }
-  const standaloneMatches = campaigns.length ? matches.filter((item) => !item.campaignId) : matches;
-  $("placement-events-title").hidden = standaloneMatches.length === 0;
-  $("placement-events-title").textContent = campaigns.length ? "Другие публичные события" : "Публичные сведения";
-  $("placements-status").textContent = `Найдено: ${matches.length}. Сначала показаны более поздние даты.`;
+  $("placement-events-title").hidden = !standaloneMatches.length;
   for (const placement of standaloneMatches) {
     const item = document.createElement("li");
     item.className = "placement-item";
@@ -645,12 +610,12 @@ $("placements-form").addEventListener("submit", (event) => {
     results.append(item);
   }
   const loadedAirings = standaloneMatches.filter((item) => item.kind === "airing" && item.creativeId);
-  if (!campaigns.length && loadedAirings.length) {
+  if (loadedAirings.length) {
     const earliest = loadedAirings.reduce((a, b) => a.date < b.date ? a : b);
     $("placements-earliest").textContent = `Самый ранний найденный эфир в загруженной подборке — ${formatEvidenceDate(earliest.date)}`;
     $("placements-earliest").hidden = false;
   }
-});
+}
 
 $("placement-csv").addEventListener("change", async (event) => {
   const file = event.target.files[0];
@@ -739,103 +704,92 @@ function renderCampaignEvidence(campaign) {
   }
 }
 
-async function openCampaign(campaign) {
+function openCampaign(campaign) {
+  const token = beginLoad({keepCampaign: true});
+  selectedCampaign = campaign;
   campaignMode = true;
-  setBusy(false);
-  document.querySelectorAll(".campaign-choice").forEach((button) => {
+  endLoad(token);
+  const {launch, cached} = campaign;
+  document.querySelectorAll(".campaign-choice").forEach(button => {
     button.setAttribute("aria-pressed", String(button.dataset.campaignId === campaign.id));
   });
-  const { launch, demand, cached } = campaign;
   $("campaign-report").hidden = false;
   $("campaign-report-title").textContent = launch.brand + " · " + launch.title;
-  const start = demand?.start || launch.date;
-  const configuredEnd = demand?.end || launch.date;
-  const availableEnd = cached?.rows?.at(-1)?.date;
-  const end = availableEnd && availableEnd < configuredEnd ? availableEnd : configuredEnd;
-  const selectedCadence = demand?.cadence || (cached?.rows?.[0]?.date?.endsWith("-01") ? "month" : "week");
-  const displayEnd = inclusivePeriodEnd(end, selectedCadence);
-  $("campaign-range").textContent = demand
-    ? "Фраза «" + demand.phrase + "» · включительные периоды с " + formatEvidenceDate(start) + " по " + formatEvidenceDate(displayEnd) + " (" + (selectedCadence === "month" ? "месяцы целиком" : "недели целиком") + (end < configuredEnd ? "; ряд доступен только по " + formatEvidenceDate(end) : "") + ")."
-    : "Период запуска: " + start + ". Для кампании не задана поисковая фраза и диапазон спроса.";
-  if (demand?.cadence === "month" && launch.date.slice(0, 7) === start.slice(0, 7) && launch.date !== start) {
-    $("campaign-range").textContent += " Месячное значение включает весь календарный месяц, в том числе дни до старта " + formatEvidenceDate(launch.date) + ".";
-  }
-  if (cached?.coverageNote) $("campaign-range").textContent += " " + cached.coverageNote;
-  $("campaign-scope").textContent = cached
-    ? "Область данных: " + cached.region + "; " + cached.devices + ". Доступность: сохранённая проверенная выгрузка."
-    : "Область данных: все регионы и устройства. Доступность: сохранённого ряда нет.";
+  $("campaign-range").textContent = "Старт " + formatEvidenceDate(launch.date);
+  $("campaign-availability").textContent = cached?.rows?.length ? "Есть ряд Вордстата" : "Учебный график";
+  $("campaign-scope").textContent = cached?.rows?.length
+    ? "Анализ использует опубликованный ряд Вордстата. " + (cached.coverageNote || "")
+    : "Дата запуска взята из публикации. Для демонстрации анализа подготовлены условные значения.";
+  const creative = creativeExample(campaign);
+  const link = $("creative-example");
+  link.hidden = !creative;
+  if (creative) {
+    link.href = creative.url;
+    link.textContent = creative.label + " ↗";
+  } else link.removeAttribute("href");
   $("campaign-source").replaceChildren();
   if (cached?.sourceUrl?.startsWith("https://")) {
-    const link = document.createElement("a");
-    link.href = cached.sourceUrl;
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    link.textContent = "Открыть выбранный запрос в Яндекс Вордстате";
-    $("campaign-source").append(link);
-  } else {
-    $("campaign-source").textContent = "Источник динамики: Яндекс Вордстат.";
+    const source = document.createElement("a");
+    source.href = cached.sourceUrl;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.textContent = "Источник поисковой статистики ↗";
+    $("campaign-source").append(source);
   }
+  $("campaign-evidence").open = false;
   renderCampaignEvidence(campaign);
-  const token = beginLoad({ keepCampaign: true });
-  $("cadence").value = selectedCadence;
-  if (cached?.rows?.length) {
-    $("campaign-availability").textContent = "Загружаем сохранённый ряд…";
-    try {
-      const csv = "date,value\n" + cached.rows.map((row) => row.date + "," + row.value).join("\n");
-      const loaded = load(csv, { source: "Яндекс Вордстат", title: demand?.phrase || launch.title, unit: "запросов", sourceUrl: cached.sourceUrl, description: cached.region + " · " + cached.devices, campaignId: campaign.id, campaignStart: start, campaignEnd: end }, "Вордстат · " + (demand?.phrase || launch.title), selectedCadence);
-      if (loaded && currentResult && $("chart").firstElementChild) {
-        $("campaign-availability").textContent = "Динамика доступна.";
-      } else {
-        $("campaign-availability").textContent = "Сохранённый ряд не покрывает период отчёта.";
-      }
-    } catch (error) {
-      setError(error.message);
-      $("campaign-availability").textContent = "Сохранённый ряд не удалось прочитать.";
-    } finally { endLoad(token); }
-    return;
-  }
-  if (!demand) {
-    $("campaign-availability").textContent = "Нет данных и не задан диапазон для запроса.";
-    endLoad(token);
-    return;
-  }
-  if (!isCompleteWordstatRange(start, end, selectedCadence)) {
-    $("campaign-availability").textContent = "Нельзя запросить: нужны полные периоды не позднее 7 октября 2026 года.";
-    endLoad(token);
-    return;
-  }
-  const hasTelegramRuntime = Boolean(WORDSTAT_ENDPOINT && window.Telegram?.WebApp?.initData);
-  let localRuntime = false;
-  if (!WORDSTAT_ENDPOINT && location.protocol === "http:" && location.hostname === "127.0.0.1") {
-    try {
-      const response = await fetch("/api/health", { headers: { Accept: "application/json" } });
-      localRuntime = response.ok && (await response.json())?.available === true;
-    } catch { /* No local proxy is running. */ }
-  }
-  if (token !== loadToken) return;
-  if (!hasTelegramRuntime && !localRuntime) {
-    $("campaign-availability").textContent = location.hostname === "127.0.0.1" && !WORDSTAT_ENDPOINT
-      ? "Кампания найдена. Для графика настройте YANDEX_API_KEY и YANDEX_FOLDER_ID на локальном сервере."
-      : "Для этой кампании нет сохранённого ряда и настроенного доступа к Вордстату.";
-    endLoad(token);
-    return;
-  }
-  $("campaign-availability").textContent = "Загружаем динамику…";
+  updateLiveAction();
+}
+
+async function runCampaign(live = false) {
+  const campaign = selectedCampaign;
+  if (!campaign) return;
+  const {id, launch, cached, demand} = campaign;
+  const token = beginLoad({keepCampaign: true});
   try {
-    const payload = await requestWordstat({ phrase: demand.phrase, start, end, cadence: selectedCadence });
-    if (token !== loadToken) return;
-    const csv = "date,value\n" + payload.rows.map((row) => row.date + "," + row.value).join("\n");
-    const loaded = load(csv, { source: "Яндекс Вордстат", title: demand.phrase, unit: "запросов", campaignId: campaign.id, campaignStart: start, campaignEnd: end, ephemeral: Boolean(WORDSTAT_ENDPOINT) }, "Вордстат · " + demand.phrase, selectedCadence);
-    $("campaign-availability").textContent = loaded && currentResult && $("chart").firstElementChild
-      ? "Динамика загружена."
-      : "Данные не покрывают период отчёта.";
+    let reportRows, meta, cadence;
+    if (live) {
+      $("campaign-availability").textContent = "Запрашиваем Вордстат…";
+      const payload = await requestWordstat(demand);
+      if (token !== loadToken) return;
+      reportRows = payload.rows;
+      cadence = demand.cadence;
+      meta = {source: "Яндекс Вордстат", unit: "запросов", title: demand.phrase, campaignStart: demand.start, campaignEnd: demand.end, ephemeral: Boolean(WORDSTAT_ENDPOINT), note: getCampaignNote(campaign)};
+    } else if (cached?.rows?.length && demand) {
+      reportRows = cached.rows;
+      cadence = demand.cadence;
+      meta = {source: "Яндекс Вордстат", sourceUrl: cached.sourceUrl, unit: "запросов", title: demand.phrase,
+        campaignStart: demand.start, campaignEnd: [demand.end, cached.rows.at(-1).date].sort()[0],
+        description: [cached.region, cached.devices, cached.coverageNote].filter(Boolean).join(" · "), note: getCampaignNote(campaign)};
+    } else {
+      const demo = getDemoReport(campaign);
+      reportRows = demo.rows;
+      cadence = demo.cadence;
+      meta = {source: demo.label, title: launch.title, unit: demo.unit, campaignStart: demo.start, campaignEnd: demo.end,
+        demo: true, ephemeral: true, answer: demo.answer};
+    }
+    const csv = "date,value\n" + reportRows.map(r => r.date + "," + r.value).join("\n");
+    if (!load(csv, {...meta, campaignId: id}, meta.source, cadence)) throw new Error($("error").textContent || "Неполный ряд.");
+    $("campaign-availability").textContent = meta.demo ? "Учебный график готов" : "Отчёт Вордстата готов";
+    $("analysis-result").focus({preventScroll:true});
+    $("analysis-result").scrollIntoView({block:"start"});
   } catch (error) {
     if (token === loadToken) {
       setError(error.message);
-      $("campaign-availability").textContent = "Ошибка загрузки: " + error.message;
+      $("campaign-availability").textContent = "Не удалось построить график. " + error.message;
     }
   } finally { endLoad(token); }
 }
+$("run-campaign").addEventListener("click", () => runCampaign());
+$("live-campaign").addEventListener("click", () => runCampaign(true));
+$("creative-example").addEventListener("click", event => {
+  const webApp = window.Telegram?.WebApp;
+  if (!webApp?.initData || !webApp.openLink || !webApp.isVersionAtLeast?.("6.1")) return;
+  try {
+    webApp.openLink(event.currentTarget.href);
+    event.preventDefault();
+  } catch { /* Older clients can still follow the ordinary HTTPS link. */ }
+});
 
 function initTelegram() {
   if (WORDSTAT_ENDPOINT) initWordstat();
@@ -1044,7 +998,7 @@ $("result-jump").addEventListener("click", () =>
     .scrollIntoView({ behavior: "smooth", block: "center" }),
 );
 $("copy-summary").addEventListener("click", async () => {
-  const text = $("report-summary").textContent;
+  const text = [$("result-kind").textContent, $("campaign-commentary").textContent, $("report-summary").textContent].filter(Boolean).join("\n");
   try {
     if (navigator.clipboard?.writeText)
       await navigator.clipboard.writeText(text);
