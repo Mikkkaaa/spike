@@ -23,6 +23,7 @@ APP_FILES = (
     "src/campaigns.mjs",
     "src/campaign-data.mjs",
     "src/analysis.mjs",
+    "src/measured.mjs",
     "src/csv.mjs",
     "src/history.mjs",
     "src/wordstat-config.mjs",
@@ -31,6 +32,7 @@ APP_FILES = (
     "examples/public.json",
     "examples/news.json",
     "examples/campaign-archive.json",
+    "examples/wordstat-three.json",
     "examples/admonitor-open-cards.csv",
     "examples/README.md",
 )
