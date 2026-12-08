@@ -16,6 +16,16 @@ const request = (base, body, headers = {}) => fetch(`${base}/api/wordstat`, {
   body: JSON.stringify(body),
 });
 
+test("local readiness requires both Wordstat settings", async () => {
+  for (const [env, available] of [[{}, false], [{YANDEX_API_KEY: "test"}, false],
+    [{YANDEX_FOLDER_ID: "folder"}, false], [{YANDEX_API_KEY: "test", YANDEX_FOLDER_ID: "folder"}, true]]) {
+    await withServer({env}, async base => {
+      const response = await fetch(base + "/api/health");
+      assert.deepEqual(await response.json(), {available});
+    });
+  }
+});
+
 test("proxies a validated weekly query and converts counts to analysis rows", async () => {
   let upstreamUrl, upstreamOptions;
   await withServer({
