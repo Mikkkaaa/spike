@@ -1,0 +1,206 @@
+{
+  "collected_at": "2026-12-07T11:59:12+00:00",
+  "sources": {
+    "Sostav": {
+      "attempted": 25,
+      "failed": 0,
+      "matched": 10
+    },
+    "AdIndex": {
+      "attempted": 21,
+      "failed": 0,
+      "matched": 11
+    }
+  },
+  "articles": [
+    {
+      "source": "Sostav",
+      "url": "https://www.sostav.ru/publication/pyat-rochka-v-stile-gta-vi-89144.html",
+      "title": "«Пятёрочка» в стиле GTA VI: как PromtHub и Teammate создали рекламный ролик в нейросетях",
+      "published_on": "2026-12-07",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "Sostav",
+      "url": "https://www.sostav.ru/publication/heinz-predlozhil-muzhchinam-strich-borody-radi-ketchupa-89195.html",
+      "title": "Heinz предложил мужчинам стричь бороды ради кетчупа",
+      "published_on": "2026-12-06",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "Sostav",
+      "url": "https://www.sostav.ru/publication/sber-snyal-istoriyu-lyubvi-na-dvukh-yazykakh-v-podderzhku-prilozheniya-mira-89182.html",
+      "title": "«Сбер» снял историю любви в поддержку приложения «Мира»",
+      "published_on": "2026-12-04",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "Sostav",
+      "url": "https://www.sostav.ru/publication/mistral-predlozhil-posmotret-na-grechku-po-novomu-89187.html",
+      "title": "«Мистраль» предложил посмотреть на гречку по-новому",
+      "published_on": "2026-12-04",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "Sostav",
+      "url": "https://www.sostav.ru/publication/2342342222-89115.html",
+      "title": "От неваляшки до динозавров: подборка ноябрьских рекламных роликов",
+      "published_on": "2026-12-04",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "Sostav",
+      "url": "https://www.sostav.ru/publication/rostelekom-zapustil-novogodnyuyu-reklamnuyu-kampaniyu-89057.html",
+      "title": "«Ростелеком» запустил новогоднюю рекламную кампанию",
+      "published_on": "2026-12-01",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2026/12/1/351819.phtml",
+      "title": "«Монетка» открыла новогодний сезон с Лисой Колбасой и Купцом Холодцом",
+      "published_on": "2026-12-01",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "Sostav",
+      "url": "https://www.sostav.ru/publication/s-novostolem-vkusvill-pokazal-velikuyu-migratsiyu-novogodnikh-stolov-89035.html",
+      "title": "«С новостольем!»: «ВкусВилл» показал великую миграцию новогодних столов",
+      "published_on": "2026-11-30",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "Sostav",
+      "url": "https://www.sostav.ru/publication/mts-zapustil-kampaniyu-s-nagievym-v-podderzhku-optsii-semejnaya-gruppa-89008.html",
+      "title": "МТС запустил кампанию с Дмитрием Нагиевым в поддержку опции «Семейная группа»",
+      "published_on": "2026-11-30",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2026/11/30/351724.phtml",
+      "title": "Дмитрий Нагиев впервые показал младших детей в новой рекламе МТС",
+      "published_on": "2026-11-30",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "Sostav",
+      "url": "https://www.sostav.ru/publication/585-zolotoj-prevratil-mamino-nichego-ne-nuzhno-v-reklamnuyu-kampaniyu-88997.html",
+      "title": "«585 Золотой» превратил мамино «ничего не нужно» в рекламную кампанию",
+      "published_on": "2026-11-29",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2026/11/26/351639.phtml",
+      "title": "TikTok похвастался своим вкладом в британскую экономику в рекламе с садовником",
+      "published_on": "2026-11-26",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2026/11/23/351459.phtml",
+      "title": "«Чижик» собрал Федункив, Бабичей и героев «СашаТани» за новогодним столом в рекламе",
+      "published_on": "2026-11-23",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2026/11/11/351136.phtml",
+      "title": "«Дикси без фокусов»: актер Никита Кологривый стал амбассадором торговой сети",
+      "published_on": "2026-11-11",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2026/11/9/351062.phtml",
+      "title": "Scandic заставил людей забыть о своих делах из-за конфет",
+      "published_on": "2026-11-09",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2026/11/2/350760.phtml",
+      "title": "Глеб Калюжный и Александр Робак обменялись житейскими привычками в рекламе Vitek",
+      "published_on": "2026-11-02",
+      "reported_start_on": "2026-11-02",
+      "evidence": "Кампания стартовала 2 ноября",
+      "year_from_publication": true
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2026/10/29/350641.phtml",
+      "title": "«Сбер» предложил отказаться от привычных правил и запретов в юбилейной кампании",
+      "published_on": "2026-10-29",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2026/10/27/350495.phtml",
+      "title": "«Гипер Лента» позвала гонщицу доставлять товары",
+      "published_on": "2026-10-27",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2026/10/22/350347.phtml",
+      "title": "Альфа-Банк и X5 подстроили рекламную песню под семь радиостанций",
+      "published_on": "2026-10-22",
+      "reported_start_on": null,
+      "evidence": null,
+      "year_from_publication": null
+    },
+    {
+      "source": "Sostav",
+      "url": "https://www.sostav.ru/publication/barsik-ty-chto-natvoril-t-bank-zapustil-novuyu-reklamnuyu-kampaniyu-k-20-letiyu-brenda-86727.html",
+      "title": "«Барсик, ты что натворил?»: «Т-Банк» запустил новую рекламную кампанию к 20-летию бренда",
+      "published_on": "2026-09-07",
+      "reported_start_on": "2026-09-01",
+      "evidence": "Кампания стартовала 1 сентября",
+      "year_from_publication": true
+    },
+    {
+      "source": "AdIndex",
+      "url": "https://adindex.ru/news/creative/2025/03/7/331502.phtml",
+      "title": "«ВсеИнструменты.ру» сделал акцент на спорте в новой ТВ-рекламе",
+      "published_on": "2025-03-07",
+      "reported_start_on": "2025-03-01",
+      "evidence": "С 1 марта 2025 г. стартовала кампания",
+      "year_from_publication": false
+    }
+  ]
+}
