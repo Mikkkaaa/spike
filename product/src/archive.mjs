@@ -26,6 +26,6 @@ export function archiveReport(row) {
   const schedule = row.end_on ? (row.end_status === "actual" ? "Окончание по итогам кампании" : "Объявленное окончание") + " — " + row.end_on + ". " : "";
   return {id: row.id, cached: null, events: events.sort((a,b) => a.date.localeCompare(b.date)),
     launch: {kind: "launch", brand: row.brand, title: row.title, date: row.start_on, platform: row.channels.join(", "),
-      source: source.publisher, url: source.url, details: schedule + "Для проверки спроса выбрана календарная неделя старта. В неё могут входить дни до начала кампании."},
+      source: source.publisher, url: source.url, details: schedule.trim()},
     demand: {phrase: row.brand, cadence: "week", start, end: start}};
 }
