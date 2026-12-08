@@ -1227,6 +1227,21 @@ footer {
 #campaign-commentary {font-weight:600; color:var(--text);}
 #analysis-result, #campaign-report {scroll-margin-top:12px;}
 #analysis-result:focus {outline:0;}
+.campaign-agent .step {margin:0 0 6px; color:var(--placement-link);}
+.campaign-agent .agent-campaign {margin:6px 0 0; color:var(--text); font-weight:600;}
+.campaign-agent .agent-about {margin:6px 0 14px; color:var(--muted);}
+.agent-questions, .agent-links {display:flex; flex-wrap:wrap; gap:8px;}
+.agent-questions button {
+  padding:8px 12px; min-height:44px; border:1px solid var(--line); border-radius:8px;
+  background:var(--surface-raised); color:var(--text); font:inherit; font-size:13px;
+  text-align:left; cursor:pointer;
+}
+.agent-questions button[aria-pressed="true"] {border-color:var(--placement-link); color:var(--placement-link); font-weight:600;}
+.agent-questions button:focus-visible, .agent-links a:focus-visible {outline:2px solid var(--placement-focus); outline-offset:2px;}
+.agent-reply {border-inline-start:3px solid var(--placement-link); padding-inline-start:12px; margin-block-start:14px;}
+.agent-reply #agent-answer {margin:0; color:var(--text); font-size:14px;}
+.agent-links:not(:empty) {margin-block-start:10px;}
+.agent-links a {color:var(--placement-link); font-size:13px; overflow-wrap:anywhere;}
 #placement-tools {margin-block-start:18px;}
 @media (max-width:600px) {
   .campaign-actions {display:grid; grid-template-columns:1fr;}
