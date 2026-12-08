@@ -1218,3 +1218,19 @@ footer {
     --placement-focus: #3049c8;
   }
 }
+
+/* Campaign card and analysis */
+.campaign-actions {display:flex; flex-wrap:wrap; gap:10px; margin:18px 0;}
+.campaign-actions .button {justify-content:center; text-decoration:none;}
+.campaign-actions .button-secondary {color:var(--text);}
+.report-origin {display:inline-block; padding:6px 10px; margin:0 0 12px; border:1px solid var(--line); border-radius:6px; color:var(--text); font-size:.8rem;}
+#campaign-commentary {font-weight:600; color:var(--text);}
+#analysis-result, #campaign-report {scroll-margin-top:12px;}
+#analysis-result:focus {outline:0;}
+#placement-tools {margin-block-start:18px;}
+@media (max-width:600px) {
+  .campaign-actions {display:grid; grid-template-columns:1fr;}
+  .campaign-actions .button {min-height:44px;}
+  #view-analysis .placement-sources:has([data-search-brand]) {display:flex; gap:6px; flex-wrap:wrap;}
+  [data-search-brand], #archive-all {flex:0 1 auto; padding:0 10px;}
+}

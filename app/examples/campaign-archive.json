@@ -1,0 +1,1311 @@
+{
+  "reviewed_on": "2026-12-07",
+  "campaigns": [
+    {
+      "id": "archive-351436-2026-11-18",
+      "brand": "Национальные приоритеты",
+      "title": "О донорстве костного мозга",
+      "start_on": "2026-11-18",
+      "end_on": "2026-12-15",
+      "end_status": "announced",
+      "channels": [
+        "ТВ",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/social_advertising/2026/11/20/351436.phtml",
+          "published_on": "2026-11-20",
+          "title": "«Национальные приоритеты» призвали прийти на помощь генетическим близнецам",
+          "evidence": "Кампания стартовала 18 ноября и продлится до 15 декабря",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-351387-2026-11-16",
+      "brand": "Meow Mix",
+      "title": "Behind the Memeow",
+      "start_on": "2026-11-16",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "соцсети",
+        "блогеры"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2026/11/19/351387.phtml",
+          "published_on": "2026-11-19",
+          "title": "Бренд кошачьего корма переснял мемы с питомцами",
+          "evidence": "Кампания стартовала 16 ноября 2026 г.",
+          "date_basis": "explicit_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-350760-2026-11-02",
+      "brand": "Vitek",
+      "title": "Калюжный и Робак меняются привычками",
+      "start_on": "2026-11-02",
+      "end_on": null,
+      "end_status": null,
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2026/11/2/350760.phtml",
+          "published_on": "2026-11-02",
+          "title": "Глеб Калюжный и Александр Робак обменялись житейскими привычками в рекламе Vitek",
+          "evidence": "Кампания стартовала 2 ноября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-349445-2026-10-01",
+      "brand": "Банк ДОМ.РФ",
+      "title": "Сто одёжек в рекламе вклада",
+      "start_on": "2026-10-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "интернет",
+        "соцсети",
+        "наружная реклама",
+        "метро"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2026/10/1/349445.phtml",
+          "published_on": "2026-10-01",
+          "title": "Дом.РФ Банк одел ребенка во сто одежек ради рекламы вклада",
+          "evidence": "Кампания стартовала 1 октября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2026-10-09",
+          "label": "Объявлено подключение федерального ТВ и радио",
+          "url": "https://adindex.ru/news/creative/2026/10/1/349445.phtml",
+          "evidence": "Федеральные телеканалы и радиостанции будут добавлены к продвижению с 9 октября"
+        }
+      ]
+    },
+    {
+      "id": "archive-349129-2026-09-21",
+      "brand": "Ticketland",
+      "title": "Билеты без сервисного сбора",
+      "start_on": "2026-09-21",
+      "end_on": "2026-11-08",
+      "end_status": "announced",
+      "channels": [
+        "наружная реклама",
+        "транспорт",
+        "Smart TV",
+        "онлайн-видео"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2026/09/23/349129.phtml",
+          "published_on": "2026-09-23",
+          "title": "Ticketland провел Ивана Янковского и Диану Пожарскую по миру развлечений",
+          "evidence": "Рекламная кампания стартовала 21 сентября и продлится до 8 ноября 2026 г.",
+          "date_basis": "explicit_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-348689-2026-09-04",
+      "brand": "Vodafone",
+      "title": "Скорость нового тарифа",
+      "start_on": "2026-09-04",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "кинотеатры",
+        "ТВ",
+        "онлайн-видео"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2026/09/7/348689.phtml",
+          "published_on": "2026-09-07",
+          "title": "Vodafone в стиле боевика показал неостановимые чувства от скорости нового тарифа",
+          "evidence": "Кампания стартовала 4 сентября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2026-09-09",
+          "label": "Объявлен старт наружной рекламы",
+          "url": "https://adindex.ru/news/creative/2026/09/7/348689.phtml",
+          "evidence": "Национальная кампания наружной рекламы начнется 9 сентября"
+        }
+      ]
+    },
+    {
+      "id": "archive-86727-2026-09-01",
+      "brand": "Т-Банк",
+      "title": "Барсик к 20-летию банка",
+      "start_on": "2026-09-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "онлайн-видео",
+        "радио",
+        "наружная реклама",
+        "соцсети"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/barsik-ty-chto-natvoril-t-bank-zapustil-novuyu-reklamnuyu-kampaniyu-k-20-letiyu-brenda-86727.html",
+          "published_on": "2026-09-07",
+          "title": "«Барсик, ты что натворил?»: «Т-Банк» запустил новую рекламную кампанию к 20-летию бренда",
+          "evidence": "Кампания стартовала 1 сентября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-348510-2026-09-01",
+      "brand": "Пятёрочка",
+      "title": "Рэп о происхождении фруктов и овощей",
+      "start_on": "2026-09-01",
+      "end_on": "2026-09-28",
+      "end_status": "announced",
+      "channels": [
+        "ТВ",
+        "интернет",
+        "наружная реклама"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2026/09/1/348510.phtml",
+          "published_on": "2026-09-01",
+          "title": "Фрукты и овощи «Пятерочки» зачитали рэп про свой район",
+          "evidence": "Кампания стартовала 1 сентября и продлится до 28 сентября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-88094-2026-08-16",
+      "brand": "ZENO",
+      "title": "Пауза на колесе «Солнце Москвы»",
+      "start_on": "2026-08-16",
+      "end_on": "2026-09-15",
+      "end_status": "actual",
+      "channels": [
+        "наружная реклама",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/pauza-na-vysote-140-metrov-kak-zeno-predlozhil-moskvicham-pojmat-dzen-na-solntse-moskvy-88094.html",
+          "published_on": "2026-10-28",
+          "title": "Пауза на высоте: как ZENO предложил москвичам поймать дзен на «Солнце Москвы»",
+          "evidence": "кампания стартовала 16 августа 2026 года и продлилась до 15 сентября",
+          "date_basis": "explicit_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-87217-2026-08-01",
+      "brand": "Читай-город",
+      "title": "Подготовка к школе",
+      "start_on": "2026-08-01",
+      "end_on": "2026-09-30",
+      "end_status": "announced",
+      "channels": [
+        "интернет",
+        "офлайн"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/uznat-sebya-v-reklame-kak-chitaj-gorod-pokazal-podgotovku-k-shkole-87217.html",
+          "published_on": "2026-09-24",
+          "title": "Узнать себя в рекламе: как «Читай-город» показал подготовку к школе",
+          "evidence": "Кампания 360° стартовала 1 августа и продлиться до 30 сентября 2026 года",
+          "date_basis": "explicit_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-347384-2026-07-21",
+      "brand": "Пятёрочка",
+      "title": "Моя выгода со Светлаковым",
+      "start_on": "2026-07-21",
+      "end_on": "2026-08-23",
+      "end_status": "announced",
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2026/07/21/347384.phtml",
+          "published_on": "2026-07-21",
+          "title": "Сергей Светлаков пришел в «Сережину Пятерочку» и спел о персональных скидках",
+          "evidence": "Кампания стартовала 21 июля и продлится до 23 августа",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-343804-2026-04-01",
+      "brand": "Авито Путешествия",
+      "title": "Отпуск Равшаны Курковой",
+      "start_on": "2026-04-01",
+      "end_on": "2026-08-31",
+      "end_status": "announced",
+      "channels": [
+        "ТВ",
+        "наружная реклама"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2026/04/1/343804.phtml",
+          "published_on": "2026-04-01",
+          "title": "«Авито Путешествия» отправили в отпуск Равшану Куркову под хит «Руки Вверх!»",
+          "evidence": "Кампания проходит в период высокого отпускного сезона: с 1 апреля по 31 августа",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-342530-2026-02-17",
+      "brand": "Askona и Twinby",
+      "title": "Кровати и отношения",
+      "start_on": "2026-02-17",
+      "end_on": null,
+      "end_status": null,
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2026/02/18/342530.phtml",
+          "published_on": "2026-02-18",
+          "title": "Askona и Twinby проверят на прочность кровати и отношения",
+          "evidence": "Кампания стартовала 17 февраля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-79300-2025-10-20",
+      "brand": "Т-Банк",
+      "title": "Банк там, где вы",
+      "start_on": "2025-10-20",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "Smart TV"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/bank-tam-gde-vy-novaya-kampaniya-t-banka-pro-predannost-klientam-79300.html",
+          "published_on": "2025-10-30",
+          "title": "«Банк там, где вы»: новая кампания «Т-Банка» про преданность клиентам",
+          "evidence": "Кампания стартовала 20 октября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-337572-2025-10-01",
+      "brand": "Буквоед",
+      "title": "Александр Цыпкин к юбилею сети",
+      "start_on": "2025-10-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/marketing/2025/10/2/337572.phtml",
+          "published_on": "2025-10-02",
+          "title": "Писатель Цыпкин стал амбассадором книжных магазинов «Буквоед»",
+          "evidence": "Рекламная кампания стартовала 1 октября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-84809-2025-09-01",
+      "brand": "Самокат",
+      "title": "Кампания по привлечению кандидатов в 41 городе",
+      "start_on": "2025-09-01",
+      "end_on": "2025-10-15",
+      "end_status": "actual",
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/kak-rabota-s-hr-brendom-uvelichila-potok-kandidatov-samokatu-na-62-84809.html",
+          "published_on": "2026-06-25",
+          "title": "Как работа с HR-брендом увеличила поток кандидатов «Самокату» на 62%",
+          "evidence": "Кампания стартовала 1 сентября 2025 года и продлилась до 15 октября",
+          "date_basis": "explicit_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-77894-2025-09-01",
+      "brand": "Samsung Galaxystore",
+      "title": "Братья Эйдельштейн и складные смартфоны Galaxy",
+      "start_on": "2025-09-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/samsung-galaxystore-vovlekaet-genz-77894.html",
+          "published_on": "2025-09-04",
+          "title": "Samsung Galaxystore вовлекает GenZ через историю творческого тандема братьев Эйдельштейн",
+          "evidence": "Кампания стартовала 1 сентября 2025 года",
+          "date_basis": "explicit_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-77468-2025-08-11",
+      "brand": "Т-Банк и Лента",
+      "title": "Совместная реклама на федеральном ТВ",
+      "start_on": "2025-08-11",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/t-bank-vyvel-reklamnuyu-platformu-na-federalnoe-televidenie-77468.html",
+          "published_on": "2025-08-19",
+          "title": "«Т-Банк» предложил партнерам размещение рекламы на федеральном ТВ",
+          "evidence": "Совместная кампания стартовала 11 августа",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-335411-2025-07-14",
+      "brand": "Вкусно — и точка",
+      "title": "Александр Белькович и блюда из курицы",
+      "start_on": "2025-07-14",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2025/07/15/335411.phtml",
+          "published_on": "2025-07-15",
+          "title": "Александр Белькович посоветовал брать больше курицы в рекламе «Вкусно — и точка»",
+          "evidence": "Кампания стартовала 14 июля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-76669-2025-07-07",
+      "brand": "BIGBON",
+      "title": "Два ролика о вкусе",
+      "start_on": "2025-07-07",
+      "end_on": "2025-08-03",
+      "end_status": "announced",
+      "channels": [
+        "ТВ",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/bigbon-perevorachivaet-predstavlenie-o-vkuse-v-novykh-televizionnykh-rolikakh-76669.html",
+          "published_on": "2025-07-16",
+          "title": "BIGBON переворачивает представление о вкусе в новых телевизионных роликах",
+          "evidence": "Кампания стартовала в эфире 7 июля и продлится до 3 августа",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-333299-2025-05-05",
+      "brand": "Вкусно — и точка",
+      "title": "Четыре версии песни о Биг Хите",
+      "start_on": "2025-05-05",
+      "end_on": "2025-06-15",
+      "end_status": "announced",
+      "channels": [
+        "ТВ",
+        "онлайн-видео",
+        "наружная реклама",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2025/05/5/333299.phtml",
+          "published_on": "2025-05-05",
+          "title": "«Вкусно — и точка» перепела ту самую песню из рекламы «Биг Хита» четыре раза",
+          "evidence": "Кампания стартовала сегодня и продлится до 15 июня",
+          "date_basis": "publication_day"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-333106-2025-04-22",
+      "brand": "Яндекс Go и hh.ru",
+      "title": "Поиск маркетологов для Яндекс Go",
+      "start_on": "2025-04-22",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2025/04/25/333106.phtml",
+          "published_on": "2025-04-25",
+          "title": "«Яндекс Go» и hh.ru начали искать маркетологов, которые будут круче нынешних",
+          "evidence": "Рекламная кампания стартовала 22 апреля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-331545-2025-03-05",
+      "brand": "Х5 Клуб",
+      "title": "Холодильник выгоды",
+      "start_on": "2025-03-05",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "приложение",
+        "ТВ"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2025/03/10/331545.phtml",
+          "published_on": "2025-03-10",
+          "title": "Эльдар Джарахов поселился в холодильнике «Х5 Клуба»",
+          "evidence": "Рекламная кампания стартовала 5 марта в мобильных приложениях магазинов",
+          "date_basis": "context_year"
+        },
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/kholodilnik-vygody-kh5-klub-73702.html",
+          "published_on": "2025-03-10",
+          "title": "Джарахов рассказал об игре «Холодильник выгоды» в новой рекламной кампании «Х5 Клуба»",
+          "evidence": "Федеральная рекламная кампания стартовала 5 марта",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-03-10",
+          "label": "Объявлен выход на федеральном ТВ",
+          "url": "https://adindex.ru/news/creative/2025/03/10/331545.phtml",
+          "evidence": "с 10 марта будет транслироваться на телевидении"
+        }
+      ]
+    },
+    {
+      "id": "archive-331502-2025-03-01",
+      "brand": "ВсеИнструменты.ру",
+      "title": "ТВ-реклама во время спортивных передач",
+      "start_on": "2025-03-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2025/03/7/331502.phtml",
+          "published_on": "2025-03-07",
+          "title": "«ВсеИнструменты.ру» сделал акцент на спорте в новой ТВ-рекламе",
+          "evidence": "С 1 марта 2025 г. стартовала кампания",
+          "date_basis": "explicit_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-324689-2024-08-01",
+      "brand": "Lamoda",
+      "title": "Любовь Аксенова и Lamoda Sport",
+      "start_on": "2024-08-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "наружная реклама",
+        "интернет",
+        "магазины"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/marketing/2024/08/1/324689.phtml",
+          "published_on": "2024-08-01",
+          "title": "Актриса «Майора Грома» стала амбассадором Lamoda",
+          "evidence": "Реклама с участием актрисы стартовала 1 августа",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-321881-2024-04-08",
+      "brand": "Петрович",
+      "title": "Ремонт и семейные отношения",
+      "start_on": "2024-04-08",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "интернет",
+        "радио"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2024/04/10/321881.phtml",
+          "published_on": "2024-04-10",
+          "title": "«Главное в ремонте — не развестись»: сеть «Петрович» дала рекомендации по ремонту",
+          "evidence": "Рекламная кампания стартовала 8 апреля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-320492-2024-02-15",
+      "brand": "Тинькофф",
+      "title": "Обновление логотипа и имиджевая кампания",
+      "start_on": "2024-02-15",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "интернет",
+        "наружная реклама"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/marketing/2024/02/15/320492.phtml",
+          "published_on": "2024-02-15",
+          "title": "«Тинькофф» обновил логотип и представил имиджевую кампанию",
+          "evidence": "Федеральная рекламная кампания стартовала с 15 февраля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-62726-2023-08-15",
+      "brand": "Папа может",
+      "title": "Бутерброды для пассажиров поезда",
+      "start_on": "2023-08-15",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/papa-mozhet-62726.html",
+          "published_on": "2023-08-25",
+          "title": "Папа накормил весь поезд бутербродами в новой рекламе «Папа может»",
+          "evidence": "Кампания стартовала на федеральном ТВ и в интернете с 15 августа",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-61627-2023-07-03",
+      "brand": "Skillfactory",
+      "title": "Первая телевизионная кампания бренда",
+      "start_on": "2023-07-03",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "Smart TV",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/skillfactory-vyshel-na-tv-61627.html",
+          "published_on": "2023-07-06",
+          "title": "Учим тех, кого берут на работу: Skillfactory запустила первую ТВ-кампанию бренда",
+          "evidence": "Кампания стартовала на федеральных телеканалах 3 июля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-60590-2023-05-15",
+      "brand": "ВТБ",
+      "title": "Регистрация бизнеса и программа рекомендаций",
+      "start_on": "2023-05-15",
+      "end_on": "2023-06-18",
+      "end_status": "announced",
+      "channels": [
+        "ТВ"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/vtb-60590.html",
+          "published_on": "2023-05-18",
+          "title": "ВТБ запустил новую рекламную кампанию в поддержку предпринимателей",
+          "evidence": "Рекламная кампания запущена 15 мая во всех охватных каналах коммуникаций и продлится до 18 июня",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-310984-2023-03-01",
+      "brand": "Брусника",
+      "title": "В жизни всегда есть место свету",
+      "start_on": "2023-03-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/marketing/2023/03/3/310984.phtml",
+          "published_on": "2023-03-03",
+          "title": "В жизни всегда есть место свету. «Брусника» запустила имиджевую кампанию",
+          "evidence": "Кампания была запущена 1 марта",
+          "date_basis": "context_year"
+        },
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/instinct-59232.html",
+          "published_on": "2023-03-01",
+          "title": "Instinct и «Брусника» показали, что в жизни всегда есть место свету",
+          "evidence": "датой запуска выбрали 1 марта",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-56791-2022-09-14",
+      "brand": "START",
+      "title": "Чувствуешь, что смотришь",
+      "start_on": "2022-09-14",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "радио",
+        "наружная реклама",
+        "интернет",
+        "соцсети"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/podborka-rolikov-sentyabr-56791.html",
+          "published_on": "2022-10-03",
+          "title": "Секрет вкуса колы, фильмы про многоэтажки и средство от тоски по IKEA: подборка промороликов",
+          "evidence": "14 сентября онлайн-кинотеатр START запустил федеральную кампанию",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-56791-2022-09-01",
+      "brand": "Одноклассники",
+      "title": "Мои увлечения — это ОК",
+      "start_on": "2022-09-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/podborka-rolikov-sentyabr-56791.html",
+          "published_on": "2022-10-03",
+          "title": "Секрет вкуса колы, фильмы про многоэтажки и средство от тоски по IKEA: подборка промороликов",
+          "evidence": "1 сентября «Одноклассники» запустили федеральную рекламную кампанию",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-56004-2022-08-15",
+      "brand": "Почта Банк",
+      "title": "Обещания и «бла-бла-бла»",
+      "start_on": "2022-08-15",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "радио",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/pochta-bank-bla-bla-bla-56004.html",
+          "published_on": "2022-08-16",
+          "title": "«Почта Банк» показал ситуации, когда обещания превращаются в «бла-бла-бла»",
+          "evidence": "Рекламная кампания стартовала 15 августа",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-55274-2022-06-13",
+      "brand": "Росбанк",
+      "title": "Кампания для бизнеса",
+      "start_on": "2022-06-13",
+      "end_on": null,
+      "end_status": null,
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/podborka-rolikov-iyun-55274.html",
+          "published_on": "2022-07-06",
+          "title": "Подборка промороликов июня – и точка",
+          "evidence": "13 июня «Росбанк» запустил новую рекламную кампанию",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-55274-2022-06-08",
+      "brand": "Авито",
+      "title": "В поддержку отечественных предпринимателей",
+      "start_on": "2022-06-08",
+      "end_on": null,
+      "end_status": null,
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/podborka-rolikov-iyun-55274.html",
+          "published_on": "2022-07-06",
+          "title": "Подборка промороликов июня – и точка",
+          "evidence": "8 июня Авито запустил федеральную рекламную кампанию",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-52590-2022-02-03",
+      "brand": "Ozon",
+      "title": "Подарки к февральским и мартовским праздникам",
+      "start_on": "2022-02-03",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/ozon-52590.html",
+          "published_on": "2022-02-04",
+          "title": "Домкрат для него, парфюм для неё: Ozon показал, как не ошибиться с подарками",
+          "evidence": "Федеральная кампания стартовала 3 февраля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-50687-2021-10-01",
+      "brand": "AliExpress Россия",
+      "title": "Промо с Анной Хилькевич и Максимом Галкиным",
+      "start_on": "2021-10-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "приложение",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/aliexpress-rossiya-zapuskaet-masshtabnuyu-reklamnuyu-kampaniyu-k-obnovleniyu-prilozheniya-50687.html",
+          "published_on": "2021-10-04",
+          "title": "«AliExpress Россия» запустила промо с участием Анны Хилькевич и Максима Галкина",
+          "evidence": "Рекламная кампания стартовала 1 октября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-48071-2021-04-01",
+      "brand": "Додо Пицца",
+      "title": "К десятилетию сети",
+      "start_on": "2021-04-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "блогеры"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/dodo-i-dpg-48071.html",
+          "published_on": "2021-04-10",
+          "title": "«10 лет открываем границы вкуса!»: «Додо Пицца» и DPG Russia запустили юбилейную кампанию бренда",
+          "evidence": "Кампания стартовала 1 апреля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-292752-2021-04-01",
+      "brand": "Авито",
+      "title": "Я буду всегда с тобой",
+      "start_on": "2021-04-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "интернет",
+        "наружная реклама",
+        "транспорт"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2021/04/9/292752.phtml",
+          "published_on": "2021-04-09",
+          "title": "Я буду всегда с тобой: Avito снял историю любви и перемен",
+          "evidence": "Федеральная кампания стартовала 1 апреля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-45653-2020-10-15",
+      "brand": "TikTok",
+      "title": "Все начинается в TikTok",
+      "start_on": "2020-10-15",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "наружная реклама",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/tiktok-zapustil-pervuyu-masshtabnuyu-kampaniyu-v-rossii-45653.html",
+          "published_on": "2020-10-16",
+          "title": "«Все начинается в TikTok»: соцсеть запустила первую масштабную кампанию в России",
+          "evidence": "Мультиканальная рекламная кампания стартовала 15 октября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-45841-2020-10-12",
+      "brand": "Huggies",
+      "title": "Декрет фирмы",
+      "start_on": "2020-10-12",
+      "end_on": "2020-11-08",
+      "end_status": "announced",
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/re-evolution-45841.html",
+          "published_on": "2020-10-28",
+          "title": "Декрет фирмы: как Huggies и Re:evolution помогают будущим мамам начать свое дело",
+          "evidence": "Кампания стартовала 12 октября и продлится по 8 ноября включительно",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-282338-2020-06-01",
+      "brand": "ВТБ",
+      "title": "Пакет «На старте» для малого бизнеса",
+      "start_on": "2020-06-01",
+      "end_on": "2020-07-05",
+      "end_status": "announced",
+      "channels": [
+        "ТВ",
+        "радио",
+        "наружная реклама",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/marketing/2020/06/1/282338.phtml",
+          "published_on": "2020-06-01",
+          "title": "Федор Емельяненко встал на защиту малого бизнеса в кампании ВТБ",
+          "evidence": "кампания продлится с 1 июня по 5 июля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-41884-2019-12-19",
+      "brand": "LADA",
+      "title": "Интерактивная ТВ-кампания LADA Vesta",
+      "start_on": "2019-12-19",
+      "end_on": "2020-01-09",
+      "end_status": "actual",
+      "channels": [
+        "ТВ"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/lada-41884.html",
+          "published_on": "2020-02-14",
+          "title": "Интерактивная ТВ-кампания LADA Vesta собрала более 1100 лидов",
+          "evidence": "Кампания стартовала 19 декабря 2019 и продолжалась в эфире до 9 января 2020",
+          "date_basis": "explicit_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-34208-2018-11-01",
+      "brand": "Билайн",
+      "title": "Александр Ревва и Дэдпул для Билайн ТВ",
+      "start_on": "2018-11-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/aleksandr-revva-zastavil-dedpula-presledovat-sebya-v-reklame-34208.html",
+          "published_on": "2018-11-01",
+          "title": "Александр Ревва заставил Дэдпула преследовать себя в рекламе «Билайн ТВ»",
+          "evidence": "рекламная кампания стартовала 1 ноября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-33287-2018-09-10",
+      "brand": "Билайн",
+      "title": "Безлимитные возможности и трон-самолёт",
+      "start_on": "2018-09-10",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "indoor",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/tron-samolet-rusalki-i-edinorogi-bilajn-po-korolevski-rasskazal-o-bezlimitnykh-vozmozhnostyakh-33287.html",
+          "published_on": "2018-09-11",
+          "title": "Трон-самолет, русалки и единороги: «Билайн» по-королевски рассказал о безлимитных возможностях",
+          "evidence": "Кампания стартовала 10 сентября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-32673-2018-08-01",
+      "brand": "Юла",
+      "title": "Графический мир в серии роликов",
+      "start_on": "2018-08-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/unikalnyj-graficheskij-mir-ot-instinct-v-novykh-rolikakh-dlya-yuly-32673.html",
+          "published_on": "2018-08-03",
+          "title": "Уникальный графический мир от Instinct в новых роликах для «Юлы»",
+          "evidence": "Кампания стартовала 1 августа на ТВ и в digital",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-31671-2018-05-15",
+      "brand": "S7 Airlines и World Class",
+      "title": "Калории в обмен на мили",
+      "start_on": "2018-05-15",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "интернет",
+        "соцсети",
+        "наружная реклама"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/kalorii-v-obmen-na-mili-proximity-razrabotalo-digital-kampaniyu-dlya-s7-i-world-class-31671.html",
+          "published_on": "2018-05-22",
+          "title": "Калории в обмен на мили: Proximity разработало digital-кампанию для S7 и World Class",
+          "evidence": "Digital-кампания «Калории в обмен на мили» стартовала 15 мая",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-27562-2017-07-24",
+      "brand": "Билайн",
+      "title": "Любовь и мобильный интернет",
+      "start_on": "2017-07-24",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "наружная реклама",
+        "интернет"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/lyubov-vs-internet-novaya-reklamnaya-kampaniya-ot-bilajn-27562.html",
+          "published_on": "2017-07-24",
+          "title": "Любовь VS интернет: новая рекламная кампания от «Билайн»",
+          "evidence": "Кампания стартовала сегодня, 24 июля",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-27612-2017-07-17",
+      "brand": "Mail.Ru Group",
+      "title": "Сервис поиска попутчиков",
+      "start_on": "2017-07-17",
+      "end_on": "2017-08-31",
+      "end_status": "announced",
+      "channels": [
+        "ТВ"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/glavnoe-doekhat-kak-mail-ru-group-prodvigaet-servis-po-poisku-poputchikov-27612.html",
+          "published_on": "2017-07-26",
+          "title": "Главное – доехать. Как Mail.Ru Group продвигает сервис по поиску попутчиков",
+          "evidence": "Кампания стартовала 17 июля и продлится до 31 августа",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-22598-2016-06-03",
+      "brand": "Tele2",
+      "title": "Продвижение мобильного интернета в Москве",
+      "start_on": "2016-06-03",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "соцсети"
+      ],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/tele2-rastorg-kontrakt-s-avtorami-reklamy-s-memom-medvedeva-22598.html",
+          "published_on": "2016-06-09",
+          "title": "Tele2 расторг контракт с авторами рекламы с мемом Медведева",
+          "evidence": "Кампания стартовала 3 июня",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-22615-2016-05-02",
+      "brand": "Барни",
+      "title": "Звёздный экипаж Барни",
+      "start_on": "2016-05-02",
+      "end_on": null,
+      "end_status": null,
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/kejs-zvezdnyj-ekipazh-barni-22615.html",
+          "published_on": "2016-06-10",
+          "title": "Кейс. «Звездный экипаж Барни»",
+          "evidence": "Кампания стартовала 2 мая",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-133197-2016-03-01",
+      "brand": "Открытие",
+      "title": "Кампания по мотивам «Игры престолов»",
+      "start_on": "2016-03-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/releases/2016/04/15/133197.phtml",
+          "published_on": "2016-04-15",
+          "title": "Банк «Открытие» запустил рекламную кампанию по мотивам «Игры престолов»",
+          "evidence": "Рекламная кампания «Игра престолов» стартовала 1 марта",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-20858-2016-02-01",
+      "brand": "ПИК",
+      "title": "Пёс с губной гармошкой",
+      "start_on": "2016-02-01",
+      "end_on": "2016-04-30",
+      "end_status": "announced",
+      "channels": [],
+      "sources": [
+        {
+          "publisher": "Sostav",
+          "url": "https://www.sostav.ru/publication/pervaya-kampaniya-pik-ot-leo-burnett-moscow-20858.html",
+          "published_on": "2016-02-02",
+          "title": "Девелопера ПИК прорекламировал пес с губной гармошкой",
+          "evidence": "Кампания стартовала минувшим понедельником, 1 февраля, и продлится до 30 апреля 2016 года",
+          "date_basis": "explicit_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-130777-2015-12-14",
+      "brand": "МегаФон",
+      "title": "Охранники музея и MegaFon.TV",
+      "start_on": "2015-12-14",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "ТВ",
+        "интернет",
+        "точки продаж"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2015/12/15/130777.phtml",
+          "published_on": "2015-12-15",
+          "title": "Павел Деревянко и Денис Шведов снялись в новой рекламе «МегаФона»",
+          "evidence": "Кампания стартовала 14 декабря",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    },
+    {
+      "id": "archive-127582-2015-09-01",
+      "brand": "Tvzavr",
+      "title": "Федеральная кампания нового позиционирования",
+      "start_on": "2015-09-01",
+      "end_on": null,
+      "end_status": null,
+      "channels": [
+        "наружная реклама",
+        "интернет",
+        "радио",
+        "пресса"
+      ],
+      "sources": [
+        {
+          "publisher": "AdIndex",
+          "url": "https://adindex.ru/news/creative/2015/09/3/127582.phtml",
+          "published_on": "2015-09-03",
+          "title": "Tvzavr сменил позиционирование и обновил рекламную кампанию",
+          "evidence": "федеральная рекламная кампания, стартовавшая 1 сентября",
+          "date_basis": "context_year"
+        }
+      ],
+      "milestones": []
+    }
+  ]
+}

@@ -30,8 +30,7 @@
         <p class="eyebrow">АНАЛИЗ ПОИСКОВОГО СПРОСА</p>
         <h1>Реклама<br />дала <em>всплеск?</em></h1>
         <p class="lead">
-          Введите бренд и выберите кампанию. Spike покажет дату запуска,
-          источники и динамику поискового спроса.
+          Найдите бренд, откройте его рекламу и посмотрите, как меняется спрос на графике.
         </p>
       </section>
       <nav class="tabs" role="tablist" aria-label="Разделы Spike">
@@ -68,36 +67,53 @@
         role="tabpanel"
         aria-labelledby="tab-analysis"
       >
-        <section class="panel placements-panel" aria-labelledby="placements-title">
+<section class="panel placements-panel" aria-labelledby="placements-title">
           <div class="section-head">
             <div>
-              <p class="step">ПУБЛИЧНЫЕ СВЕДЕНИЯ</p>
+              <p class="step">ШАГ 01 · ПОИСК</p>
               <h2 id="placements-title">Найти кампанию</h2>
             </div>
-            <span class="source-label">ограниченная подборка</span>
+            <span class="source-label">архив запусков</span>
           </div>
-          <p class="lead-small">Найдите публичные сведения о рекламе бренда и сверьте их даты с периодом анализа.</p>
+          <p class="lead-small">Введите название банка или другого бренда. Выберите кампанию, чтобы посмотреть рекламу и открыть анализ.</p>
           <form id="placements-form" class="placements-form" role="search">
-            <label for="placements-query">Бренд</label>
+            <label for="placements-query">Название бренда</label>
             <div class="placements-search-row">
               <input id="placements-query" type="search" maxlength="100" autocomplete="off" placeholder="Например, Т-Банк" />
               <button class="button button-secondary" type="submit">Найти</button>
             </div>
           </form>
+          <div class="placement-sources" aria-label="Быстрый выбор бренда">
+            <button type="button" class="button button-secondary" data-search-brand="ВТБ">ВТБ</button>
+            <button type="button" class="button button-secondary" data-search-brand="Сбер">Сбер</button>
+            <button type="button" class="button button-secondary" data-search-brand="Т-Банк">Т-Банк</button>
+            <button type="button" class="button button-secondary" id="archive-all">Все кампании</button>
+          </div>
+          <p id="placements-status" class="hint" role="status" aria-live="polite">Начните вводить название или выберите бренд выше.</p>
+          <section id="campaign-picker" class="campaign-picker" hidden aria-labelledby="campaign-picker-title">
+            <h3 id="campaign-picker-title">Рекламные кампании</h3>
+            <p class="hint">Нажмите на кампанию, чтобы открыть её карточку.</p>
+            <ul id="campaign-results" class="campaign-results"></ul>
+          </section>
+          <details id="placement-tools" class="placement-import">
+            <summary>Другие публикации, эфиры и выгрузки</summary>
           <div class="open-sample">
             <button id="open-sample-btn" class="button button-secondary" type="button">Загрузить открытую выборку</button>
             <p class="hint">20 ТВ-выходов пяти банков из открытых карточек AdMonitor. Попробуйте найти «ВТБ» или «Совкомбанк».</p>
             <p id="open-sample-status" class="hint" role="status" aria-live="polite"></p>
           </div>
-          <p id="placements-status" class="hint" role="status" aria-live="polite">Введите название бренда для поиска в подборке.</p>
-          <section id="campaign-picker" class="campaign-picker" hidden aria-labelledby="campaign-picker-title">
-            <h3 id="campaign-picker-title">Кампании с подтверждённым стартом</h3>
-            <p class="hint">Выберите кампанию, чтобы открыть динамику спроса.</p>
-            <ul id="campaign-results" class="campaign-results"></ul>
-          </section>
           <h3 id="placement-events-title" class="placement-events-title" hidden>Другие публичные события</h3>
           <ul id="placements-results" class="placements-results" aria-labelledby="placement-events-title"></ul>
           <p id="placements-earliest" class="hint" hidden></p>
+          <p><a href="./examples/campaign-archive.json" download>Скачать архив кампаний в JSON</a></p>
+          <details id="news-panel" class="placement-import">
+            <summary>Публикации о рекламе · Sostav и AdIndex</summary>
+            <p class="hint">Поиск по заголовкам. Дата публикации и день запуска, указанный изданием, показаны отдельно. Для анализа проверьте оригинал.</p>
+            <button type="button" class="button button-secondary" id="news-all">Показать все публикации</button>
+            <a href="./examples/news.json" download>Скачать JSON</a>
+            <p id="news-status" class="hint" role="status"></p>
+            <ul id="news-list" class="placements-results"></ul>
+          </details>
           <details class="placement-import">
             <summary>Добавить локальную выгрузку AdMonitor / Mediascope</summary>
             <p class="hint">В памяти этой вкладки, без отправки. Записи добавляются только как эфиры и не создают подтверждённый старт кампании. CSV UTF-8 (может содержать BOM), с запятыми или точками с запятой и стандартными кавычками: <code>source,creative_id,brand,title,date,time,channel,city,url</code>. Дата — ГГГГ-ММ-ДД, время эфира — ЧЧ:ММ. Источник: AdMonitor или Mediascope; оригинальная HTTPS-ссылка должна вести на admonitor.ru или mediascope.net. Все поля обязательны. Повторные события учитываются один раз, эфир в другое время сохраняется отдельно.</p>
@@ -116,21 +132,97 @@
             <span>Динамика спроса:</span>
             <a href="https://wordstat.yandex.ru/" target="_blank" rel="noreferrer">Яндекс Вордстат</a>
           </nav>
+          </details>
         </section>
         <section id="campaign-report" class="panel campaign-report" hidden aria-labelledby="campaign-report-title">
-          <p class="step">ОТЧЁТ ПО КАМПАНИИ</p>
+          <p class="step">КАРТОЧКА КАМПАНИИ</p>
           <div class="section-head"><h2 id="campaign-report-title"></h2><span id="campaign-availability" class="source-label" role="status" aria-live="polite"></span></div>
           <p id="campaign-range" class="lead-small"></p>
           <p id="campaign-scope" class="hint"></p>
           <p id="campaign-source" class="hint"></p>
-          <h3 class="campaign-events-title">События этой кампании</h3>
-          <ul id="campaign-events" class="campaign-events" aria-label="Связанные публичные события"></ul>
+          <div class="campaign-actions">
+            <a id="creative-example" class="button button-secondary" target="_blank" rel="noopener noreferrer" hidden>Посмотреть рекламу ↗</a>
+            <button type="button" class="button button-primary" id="run-campaign">Провести анализ</button>
+          </div>
+          <button type="button" id="live-campaign" class="text-button" hidden>Запросить реальные данные Вордстата</button>
+          <details id="campaign-evidence" class="manual-data"><summary>Даты и источники</summary>
+          <ul id="campaign-events" class="campaign-events" aria-label="Связанные публичные события"></ul></details>
+        </section>
+        <section class="results" id="analysis-result" hidden tabindex="-1">
+          <p id="result-kind" class="report-origin"></p>
+          <div class="section-head">
+            <div>
+              <p class="step">РЕЗУЛЬТАТ АНАЛИЗА</p>
+              <h2>Изменение спроса</h2>
+            </div>
+            <span id="period-label" class="source-label"></span>
+          </div>
+          <div class="metrics">
+            <article class="metric">
+              <span>ОТКЛОНЕНИЕ</span><strong id="deviation">—</strong
+              ><small id="percent">—</small>
+            </article>
+            <article class="metric">
+              <span>СРЕДНЕЕ В КАМПАНИЮ</span><strong id="actual">—</strong
+              ><small id="period-unit">на период</small>
+            </article>
+            <article class="metric">
+              <span>БАЗОВЫЙ УРОВЕНЬ</span><strong id="baseline">—</strong
+              ><small>среднее до кампании</small>
+            </article>
+          </div>
+          <button id="result-jump" class="result-jump" hidden>
+            К результату ↓
+          </button>
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>СПРОС ПО ПЕРИОДАМ</span
+              ><span class="legend"
+                ><i class="actual-dot"></i><span id="chart-series">Значение</span>
+                <i class="base-dot"></i>База</span
+              >
+            </div>
+            <div
+              id="chart"
+              class="chart"
+              role="group"
+              aria-label="График спроса по периодам"
+            ></div>
+            <div id="chart-detail" class="chart-detail" aria-live="polite">
+              Наведите, коснитесь или выберите точку графика
+            </div>
+            <div class="chart-foot">
+              <span>До кампании</span><span>Кампания</span>
+            </div>
+          </div>
+          <article class="insight-card summary-card">
+            <div class="section-head">
+              <h3>Краткий вывод</h3>
+              <button id="copy-summary" class="text-button" disabled>
+                Копировать
+              </button>
+            </div>
+            <p id="campaign-commentary" hidden></p>
+            <p id="report-summary" aria-live="polite">
+              Загрузите данные, чтобы получить сводку.
+            </p>
+            <div class="save-row">
+              <button id="save-open" class="button button-primary" disabled>
+                Сохранить отчёт</button
+              ><span id="save-note">Ничего не сохранится без вашего действия</span>
+            </div>
+          </article>
+          <p class="caveat">
+            <b>Это оценка, а не доказательство причинности.</b> На спрос влияют
+            сезонность, конкуренты и другие события. База — среднее периодов до
+            кампании, минимум 4 периода.
+          </p>
         </section>
         <section class="panel controls" aria-labelledby="data-title">
           <div class="section-head">
             <div>
-              <p class="step">ШАГ 01 · ДАННЫЕ</p>
-              <h2 id="data-title">Выберите источник</h2>
+              <p class="step">ДОПОЛНИТЕЛЬНО</p>
+              <h2 id="data-title">Свои данные</h2>
             </div>
             <span id="source-label" class="source-label"
               >Источник не выбран</span
@@ -145,9 +237,7 @@
             </select></label
           >
           <div class="actions">
-            <button id="example-btn" class="button button-primary">
-              Открыть пример <span>↗</span></button
-            ><label class="button button-secondary" for="csv-file"
+            <label class="button button-secondary" for="csv-file"
               >Импорт CSV</label
             ><input id="csv-file" type="file" accept=".csv,text/csv" />
           </div>
@@ -172,78 +262,10 @@
           </p>
           <div id="error" class="error" role="alert" hidden></div>
           <div id="quality" class="quality" aria-live="polite">
-            Добавьте данные или откройте пример, чтобы увидеть анализ.
+            Выберите кампанию выше или загрузите свой ряд.
           </div>
           <div id="provenance" class="provenance"></div>
           </details>
-        </section>
-        <section class="results">
-          <div class="section-head">
-            <div>
-              <p class="step">ШАГ 02 · РЕЗУЛЬТАТ</p>
-              <h2>Изменение спроса</h2>
-            </div>
-            <span id="period-label" class="source-label"></span>
-          </div>
-          <div class="metrics">
-            <article class="metric">
-              <span>ОТКЛОНЕНИЕ</span><strong id="deviation">—</strong
-              ><small id="percent">—</small>
-            </article>
-            <article class="metric">
-              <span>СРЕДНЕЕ В КАМПАНИЮ</span><strong id="actual">—</strong
-              ><small id="period-unit">на период</small>
-            </article>
-            <article class="metric">
-              <span>БАЗОВЫЙ УРОВЕНЬ</span><strong id="baseline">—</strong
-              ><small>среднее до кампании</small>
-            </article>
-          </div>
-          <button id="result-jump" class="result-jump" hidden>
-            К результату ↓
-          </button>
-          <article class="insight-card summary-card">
-            <div class="section-head">
-              <h3>Краткий вывод</h3>
-              <button id="copy-summary" class="text-button" disabled>
-                Копировать
-              </button>
-            </div>
-            <p id="report-summary" aria-live="polite">
-              Загрузите данные, чтобы получить сводку.
-            </p>
-            <div class="save-row">
-              <button id="save-open" class="button button-primary" disabled>
-                Сохранить отчёт</button
-              ><span id="save-note">Ничего не сохранится без вашего действия</span>
-            </div>
-          </article>
-          <div class="chart-card">
-            <div class="chart-title">
-              <span>СПРОС ПО ПЕРИОДАМ</span
-              ><span class="legend"
-                ><i class="actual-dot"></i>Факт
-                <i class="base-dot"></i>База</span
-              >
-            </div>
-            <div
-              id="chart"
-              class="chart"
-              role="group"
-              aria-label="График спроса по периодам"
-            ></div>
-            <div id="chart-detail" class="chart-detail" aria-live="polite">
-              Наведите, коснитесь или выберите точку графика
-            </div>
-            <div class="chart-foot">
-              <span>До кампании</span><span>Кампания</span>
-            </div>
-          </div>
-          <p class="caveat">
-            <b>Это оценка, а не доказательство причинности.</b> На спрос влияют
-            сезонность, конкуренты и другие события. База — среднее периодов до
-            кампании, минимум 4 периода.
-          </p>
         </section>
       </section>
       <section
@@ -255,7 +277,7 @@
         <section class="panel radar-panel">
           <p class="step">АНАЛИЗ ИСТОРИИ</p>
           <div class="section-head">
-            <h2>Исторический радар</h2>
+            <h2>Исторический радар</h2><p id="radar-origin" class="hint"></p>
             <span id="radar-count" class="source-label">—</span>
           </div>
           <p class="lead-small">
