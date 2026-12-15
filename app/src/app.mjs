@@ -1,6 +1,8 @@
 import { creativeExample } from "./creative.mjs";
+import { campaignQuestions, answerCampaignQuestion } from "./campaign-agent.mjs";
+import { measuredReport, compareWeeklyRows } from "./measured.mjs";
 import { getDemoReport, getCampaignNote } from "./demo-report.mjs";
-import { analyze, buildSummary, findHistoricalSignals } from "./analysis.mjs";
+import { buildSummary, findHistoricalSignals } from "./analysis.mjs";
 import { findGaps, isWordstatMonthlyCSV, parseCSV, parseWordstatMonthlyCSV } from "./csv.mjs";
 import { readHistory, saveReport, deleteReport } from "./history.mjs";
 import { WORDSTAT_ENDPOINT } from "./wordstat-config.mjs";
@@ -13,6 +15,7 @@ import { searchCampaigns } from "./search.mjs";
 
 const $ = (id) => document.getElementById(id);
 let archiveSnapshot;
+let measuredSnapshot;
 let archiveRequest = 0;
 async function searchAndRender(showAll = false) {
   const request = ++archiveRequest;
@@ -42,7 +45,19 @@ async function searchAndRender(showAll = false) {
     failed = true;
   }
   if (request !== archiveRequest) return;
-  const campaigns = searchCampaigns(groupCampaigns(OPEN_PLACEMENTS, CAMPAIGN_DATA), archive, query);
+  let measurements;
+  try {
+    measuredSnapshot ??= fetch(new URL("../examples/wordstat-three.json", import.meta.url)).then(response => {
+      if (!response.ok) throw new Error();
+      return response.json();
+    });
+    measurements = await measuredSnapshot;
+  } catch {
+    if (request === archiveRequest) measuredSnapshot = undefined;
+  }
+  if (request !== archiveRequest) return;
+  const campaigns = searchCampaigns(groupCampaigns(OPEN_PLACEMENTS, CAMPAIGN_DATA), archive, query)
+    .map(c => ({...c, measured: measuredReport(measurements, c)}));
   $("placements-status").textContent = [
     campaigns.length ? `Найдено кампаний: ${campaigns.length}.` : "Кампаний по этому запросу не найдено. Попробуйте другое название.",
     failed ? "Архив не загрузился. Повторите поиск." : "",
@@ -171,6 +186,7 @@ function clearResult() {
 }
 
 function clearReport() {
+  hideCampaignAgent();
   $("analysis-result").hidden = true;
   $("radar-origin").textContent = "";
   for (const id of [
@@ -331,6 +347,43 @@ function endLoad(token) {
   if (token === loadToken) setBusy(false);
 }
 
+function hideCampaignAgent() {
+  $("campaign-agent").hidden = true;
+  $("agent-campaign").textContent = "";
+  $("agent-answer").textContent = "";
+  $("agent-links").replaceChildren();
+  for (const button of $("agent-questions").children) button.setAttribute("aria-pressed", "false");
+}
+
+function showCampaignAnswer(id) {
+  const answer = answerCampaignQuestion(id, {campaign: selectedCampaign, meta: metadata, result: currentResult, cadence});
+  if (!answer) return hideCampaignAgent();
+  $("agent-answer").textContent = answer.text;
+  $("agent-links").replaceChildren(...answer.links.map(({label, href}) => {
+    const link = document.createElement("a");
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    return link;
+  }));
+  for (const button of $("agent-questions").children) {
+    button.setAttribute("aria-pressed", String(button.dataset.question === id));
+  }
+  $("agent-campaign").textContent = selectedCampaign.launch.brand + " · " + selectedCampaign.launch.title;
+  $("campaign-agent").hidden = false;
+}
+
+for (const {id, label} of campaignQuestions) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.question = id;
+  button.textContent = label;
+  button.setAttribute("aria-controls", "agent-answer");
+  button.addEventListener("click", () => showCampaignAnswer(id));
+  $("agent-questions").append(button);
+}
+
 function render() {
   if (!rows.length) return false;
 
@@ -340,7 +393,7 @@ function render() {
     const end = $("end-date").value;
     if (!start || !end)
       throw new Error("Выберите первый и последний период кампании.");
-    const result = analyze(rows, start, end, 4);
+    const result = compareWeeklyRows(rows, start, end, metadata.excludedWeek);
     currentResult = result;
     setError();
 
@@ -355,6 +408,8 @@ function render() {
         ? "% не рассчитывается: базовый уровень равен нулю"
         : `${result.percent > 0 ? "+" : ""}${format(result.percent)}% к базовому уровню`;
     $("actual").textContent = format(result.actual);
+    $("actual-label").textContent = metadata.excludedWeek ? "4 НЕДЕЛИ ПОСЛЕ СТАРТА" : "СРЕДНЕЕ ЗА ПЕРИОД";
+    $("chart-phase-end").textContent = metadata.excludedWeek ? "После недели запуска" : "Период сравнения";
     $("baseline").textContent = format(result.baseline);
     const displayEnd = inclusivePeriodEnd(end, cadence);
     $("period-label").textContent = metadata.campaignId
@@ -407,6 +462,7 @@ function render() {
       : "Ничего не сохранится без вашего действия";
     $("result-jump").hidden = false;
     drawChart(result, start, end);
+    showCampaignAnswer("trend");
     return true;
   } catch (error) {
     setError(error.message);
@@ -465,10 +521,11 @@ function drawChart(result, start, end) {
       return `<line x1="${padding.left}" x2="${width}" y1="${lineY}" y2="${lineY}" stroke="var(--chart-grid)"/><text x="0" y="${lineY + 3}" fill="var(--chart-label)" font-size="9">${format(max - position * (max - min))}</text>`;
     })
     .join("");
+  const phase = date => date === metadata.excludedWeek ? "неделя запуска, исключена из сравнения" : date >= start ? "период сравнения" : "до кампании";
   const dots = view
     .map(
       (row, index) => `
-    <circle cx="${x(index)}" cy="${y(row.value)}" r="6" fill="${row.date >= start ? "var(--chart-actual)" : "var(--chart-past)"}" stroke="${row.date >= start ? "var(--chart-actual)" : "var(--chart-past)"}" stroke-width="12" stroke-opacity="0.01" tabindex="0" role="button" aria-label="${row.date}, ${format(row.value)}; ${row.date >= start ? "кампания" : "до кампании"}" data-date="${row.date}" data-value="${row.value}">
+    <circle cx="${x(index)}" cy="${y(row.value)}" r="6" fill="${row.date >= start ? "var(--chart-actual)" : "var(--chart-past)"}" stroke="${row.date >= start ? "var(--chart-actual)" : "var(--chart-past)"}" stroke-width="12" stroke-opacity="0.01" tabindex="0" role="button" aria-label="${row.date}, ${format(row.value)}; ${phase(row.date)}" data-date="${row.date}" data-value="${row.value}">
       <title>${row.date}: ${format(row.value)}</title>
     </circle>`,
     )
@@ -493,7 +550,7 @@ function drawChart(result, start, end) {
     </svg>`;
   const showDetail = (point) => {
     $("chart-detail").textContent =
-      `${point.dataset.date} · ${format(Number(point.dataset.value))} ${metadata.unit || "запросов"} · ${point.dataset.date >= start ? "кампания" : "до кампании"}`;
+      `${point.dataset.date} · ${format(Number(point.dataset.value))} ${metadata.unit || "запросов"} · ${phase(point.dataset.date)}`;
   };
   $("chart")
     .querySelectorAll("circle[data-date]")
@@ -709,17 +766,17 @@ function openCampaign(campaign) {
   selectedCampaign = campaign;
   campaignMode = true;
   endLoad(token);
-  const {launch, cached} = campaign;
+  const {launch, cached, measured} = campaign;
   document.querySelectorAll(".campaign-choice").forEach(button => {
     button.setAttribute("aria-pressed", String(button.dataset.campaignId === campaign.id));
   });
   $("campaign-report").hidden = false;
   $("campaign-report-title").textContent = launch.brand + " · " + launch.title;
   $("campaign-range").textContent = "Старт " + formatEvidenceDate(launch.date);
-  $("campaign-availability").textContent = cached?.rows?.length ? "Есть ряд Вордстата" : "Учебный график";
-  $("campaign-scope").textContent = cached?.rows?.length
+  $("campaign-availability").textContent = measured || cached?.rows?.length ? "Есть ряд Вордстата" : "Учебный график";
+  $("campaign-scope").textContent = measured?.description ?? (cached?.rows?.length
     ? "Анализ использует опубликованный ряд Вордстата. " + (cached.coverageNote || "")
-    : "Дата запуска взята из публикации. Для демонстрации анализа подготовлены условные значения.";
+    : "Дата запуска взята из публикации. Для демонстрации анализа подготовлены условные значения.");
   const creative = creativeExample(campaign);
   const link = $("creative-example");
   link.hidden = !creative;
@@ -728,9 +785,10 @@ function openCampaign(campaign) {
     link.textContent = creative.label + " ↗";
   } else link.removeAttribute("href");
   $("campaign-source").replaceChildren();
-  if (cached?.sourceUrl?.startsWith("https://")) {
+  const sourceUrl = measured?.sourceUrl || cached?.sourceUrl;
+  if (sourceUrl?.startsWith("https://")) {
     const source = document.createElement("a");
-    source.href = cached.sourceUrl;
+    source.href = sourceUrl;
     source.target = "_blank";
     source.rel = "noopener noreferrer";
     source.textContent = "Источник поисковой статистики ↗";
@@ -755,6 +813,13 @@ async function runCampaign(live = false) {
       reportRows = payload.rows;
       cadence = demand.cadence;
       meta = {source: "Яндекс Вордстат", unit: "запросов", title: demand.phrase, campaignStart: demand.start, campaignEnd: demand.end, ephemeral: Boolean(WORDSTAT_ENDPOINT), note: getCampaignNote(campaign)};
+    } else if (campaign.measured) {
+      const m = campaign.measured;
+      reportRows = m.rows;
+      cadence = "week";
+      meta = {source: m.source, sourceUrl: m.sourceUrl, unit: "запросов", title: m.phrase, campaignStart: m.start,
+        campaignEnd: m.end, excludedWeek: m.excludedWeek, description: m.description,
+        note: m.insight || getCampaignNote(campaign)};
     } else if (cached?.rows?.length && demand) {
       reportRows = cached.rows;
       cadence = demand.cadence;
@@ -979,6 +1044,7 @@ $("save-form").addEventListener("submit", (event) => {
         sourceUrl: metadata.sourceUrl,
         description: metadata.description,
         unit: metadata.unit,
+        excludedWeek: metadata.excludedWeek,
       },
     });
     $("save-dialog").close();

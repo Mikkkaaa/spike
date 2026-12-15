@@ -10,6 +10,7 @@ function validDate(value) {
 function publicSource(source) {
   const safe = {};
   if (!source || typeof source !== 'object') return safe;
+  if (validDate(source.excludedWeek)) safe.excludedWeek = source.excludedWeek;
   for (const key of ['title', 'source', 'description', 'unit']) {
     if (typeof source[key] === 'string') safe[key] = source[key];
   }

@@ -1,0 +1,265 @@
+{
+  "source": "Яндекс Вордстат, вкладка «Динамика»",
+  "sourceUrl": "https://wordstat.yandex.ru/",
+  "fetchedAt": "2026-12-08T07:44:03.884Z",
+  "regions": "all",
+  "devices": "all",
+  "reports": [
+    {
+      "phrase": "х5 клуб",
+      "launch": "2025-03-05",
+      "source": "https://adindex.ru/news/creative/2025/03/10/331545.phtml",
+      "before": {
+        "from": "2025-02-03",
+        "to": "2025-03-02",
+        "meanWeeklyCount": 6925.75
+      },
+      "after": {
+        "from": "2025-03-10",
+        "to": "2025-04-06",
+        "meanWeeklyCount": 8182
+      },
+      "deltaWeeklyCount": 1256.25,
+      "deltaPercent": 18.13882972963217,
+      "weeks": [
+        {
+          "monday": "2025-02-03",
+          "count": 7111,
+          "period": "before"
+        },
+        {
+          "monday": "2025-02-10",
+          "count": 6987,
+          "period": "before"
+        },
+        {
+          "monday": "2025-02-17",
+          "count": 6707,
+          "period": "before"
+        },
+        {
+          "monday": "2025-02-24",
+          "count": 6898,
+          "period": "before"
+        },
+        {
+          "monday": "2025-03-03",
+          "count": 6931,
+          "period": "launch_excluded"
+        },
+        {
+          "monday": "2025-03-10",
+          "count": 8192,
+          "period": "after"
+        },
+        {
+          "monday": "2025-03-17",
+          "count": 8300,
+          "period": "after"
+        },
+        {
+          "monday": "2025-03-24",
+          "count": 8330,
+          "period": "after"
+        },
+        {
+          "monday": "2025-03-31",
+          "count": 7906,
+          "period": "after"
+        }
+      ],
+      "insight": "В каждую из четырёх недель после запуска «Х5 Клуб» искали чаще, чем в любую из четырёх недель до него. Игра появилась в приложениях 5 марта, ТВ-реклама вышла 10 марта. По этим данным вклад каждого канала определить нельзя."
+    },
+    {
+      "phrase": "буквоед",
+      "launch": "2025-10-01",
+      "source": "https://adindex.ru/news/marketing/2025/10/2/337572.phtml",
+      "before": {
+        "from": "2025-09-01",
+        "to": "2025-09-28",
+        "meanWeeklyCount": 30733.5
+      },
+      "after": {
+        "from": "2025-10-06",
+        "to": "2025-11-02",
+        "meanWeeklyCount": 26659.5
+      },
+      "deltaWeeklyCount": -4074,
+      "deltaPercent": -13.25589340621797,
+      "weeks": [
+        {
+          "monday": "2025-09-01",
+          "count": 37368,
+          "period": "before"
+        },
+        {
+          "monday": "2025-09-08",
+          "count": 30470,
+          "period": "before"
+        },
+        {
+          "monday": "2025-09-15",
+          "count": 28686,
+          "period": "before"
+        },
+        {
+          "monday": "2025-09-22",
+          "count": 26410,
+          "period": "before"
+        },
+        {
+          "monday": "2025-09-29",
+          "count": 27937,
+          "period": "launch_excluded"
+        },
+        {
+          "monday": "2025-10-06",
+          "count": 27835,
+          "period": "after"
+        },
+        {
+          "monday": "2025-10-13",
+          "count": 26393,
+          "period": "after"
+        },
+        {
+          "monday": "2025-10-20",
+          "count": 26142,
+          "period": "after"
+        },
+        {
+          "monday": "2025-10-27",
+          "count": 26268,
+          "period": "after"
+        }
+      ],
+      "insight": "Спрос на «Буквоед» снижался ещё до запуска. В первую неделю сентября было 37 368 запросов, в последнюю полную неделю перед кампанией — 26 410. После старта недельные значения оставались в диапазоне от 26 142 до 27 835. Снижение среднего само по себе не означает, что реклама снизила интерес."
+    },
+    {
+      "phrase": "читай город",
+      "launch": "2026-08-01",
+      "source": "https://www.sostav.ru/publication/uznat-sebya-v-reklame-kak-chitaj-gorod-pokazal-podgotovku-k-shkole-87217.html",
+      "before": {
+        "from": "2026-06-29",
+        "to": "2026-07-26",
+        "meanWeeklyCount": 130542.5
+      },
+      "after": {
+        "from": "2026-08-03",
+        "to": "2026-08-30",
+        "meanWeeklyCount": 175779.75
+      },
+      "deltaWeeklyCount": 45237.25,
+      "deltaPercent": 34.6532738380221,
+      "weeks": [
+        {
+          "monday": "2026-06-29",
+          "count": 116436,
+          "period": "before"
+        },
+        {
+          "monday": "2026-07-06",
+          "count": 120299,
+          "period": "before"
+        },
+        {
+          "monday": "2026-07-13",
+          "count": 139483,
+          "period": "before"
+        },
+        {
+          "monday": "2026-07-20",
+          "count": 145952,
+          "period": "before"
+        },
+        {
+          "monday": "2026-07-27",
+          "count": 154624,
+          "period": "launch_excluded"
+        },
+        {
+          "monday": "2026-08-03",
+          "count": 160849,
+          "period": "after"
+        },
+        {
+          "monday": "2026-08-10",
+          "count": 172730,
+          "period": "after"
+        },
+        {
+          "monday": "2026-08-17",
+          "count": 168282,
+          "period": "after"
+        },
+        {
+          "monday": "2026-08-24",
+          "count": 201258,
+          "period": "after"
+        }
+      ],
+      "priorYearComparison": {
+        "offsetWeeks": 52,
+        "before": {
+          "from": "2025-06-30",
+          "to": "2025-07-27",
+          "meanWeeklyCount": 123461
+        },
+        "after": {
+          "from": "2025-08-04",
+          "to": "2025-08-31",
+          "meanWeeklyCount": 132871.75
+        },
+        "deltaPercent": 7.622447574537716,
+        "weeks": [
+          {
+            "monday": "2025-06-30",
+            "count": 125415,
+            "period": "before"
+          },
+          {
+            "monday": "2025-07-07",
+            "count": 119219,
+            "period": "before"
+          },
+          {
+            "monday": "2025-07-14",
+            "count": 122941,
+            "period": "before"
+          },
+          {
+            "monday": "2025-07-21",
+            "count": 126269,
+            "period": "before"
+          },
+          {
+            "monday": "2025-07-28",
+            "count": 125808,
+            "period": "excluded"
+          },
+          {
+            "monday": "2025-08-04",
+            "count": 131561,
+            "period": "after"
+          },
+          {
+            "monday": "2025-08-11",
+            "count": 124481,
+            "period": "after"
+          },
+          {
+            "monday": "2025-08-18",
+            "count": 127392,
+            "period": "after"
+          },
+          {
+            "monday": "2025-08-25",
+            "count": 148053,
+            "period": "after"
+          }
+        ]
+      },
+      "insight": "Поиск «Читай-город» рос уже в июле. За четыре недели после запуска среднее оказалось выше на 34,7%. Для сравнения, в те же недели годом ранее рост составил 7,6%. Предшкольный сезон и другие изменения спроса мешают выделить вклад рекламы."
+    }
+  ]
+}
