@@ -195,6 +195,17 @@
               <span>До кампании</span><span id="chart-phase-end">Период сравнения</span>
             </div>
           </div>
+          <section id="campaign-agent" class="insight-card campaign-agent" aria-labelledby="agent-title" hidden>
+            <p class="step">ДЕМО-АССИСТЕНТ</p>
+            <h3 id="agent-title">Спросите о кампании</h3>
+            <p id="agent-campaign" class="agent-campaign"></p>
+            <p class="agent-about">Ответы строятся по готовым правилам из данных отчёта. Языковая модель не используется.</p>
+            <div id="agent-questions" class="agent-questions" role="group" aria-label="Вопросы об этой кампании"></div>
+            <div class="agent-reply" aria-live="polite" aria-atomic="true">
+              <p id="agent-answer"></p>
+              <div id="agent-links" class="agent-links"></div>
+            </div>
+          </section>
           <article class="insight-card summary-card">
             <div class="section-head">
               <h3>Краткий вывод</h3>

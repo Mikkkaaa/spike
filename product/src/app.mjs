@@ -1,4 +1,5 @@
 import { creativeExample } from "./creative.mjs";
+import { campaignQuestions, answerCampaignQuestion } from "./campaign-agent.mjs";
 import { measuredReport, compareWeeklyRows } from "./measured.mjs";
 import { getDemoReport, getCampaignNote } from "./demo-report.mjs";
 import { buildSummary, findHistoricalSignals } from "./analysis.mjs";
@@ -185,6 +186,7 @@ function clearResult() {
 }
 
 function clearReport() {
+  hideCampaignAgent();
   $("analysis-result").hidden = true;
   $("radar-origin").textContent = "";
   for (const id of [
@@ -345,6 +347,43 @@ function endLoad(token) {
   if (token === loadToken) setBusy(false);
 }
 
+function hideCampaignAgent() {
+  $("campaign-agent").hidden = true;
+  $("agent-campaign").textContent = "";
+  $("agent-answer").textContent = "";
+  $("agent-links").replaceChildren();
+  for (const button of $("agent-questions").children) button.setAttribute("aria-pressed", "false");
+}
+
+function showCampaignAnswer(id) {
+  const answer = answerCampaignQuestion(id, {campaign: selectedCampaign, meta: metadata, result: currentResult, cadence});
+  if (!answer) return hideCampaignAgent();
+  $("agent-answer").textContent = answer.text;
+  $("agent-links").replaceChildren(...answer.links.map(({label, href}) => {
+    const link = document.createElement("a");
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    return link;
+  }));
+  for (const button of $("agent-questions").children) {
+    button.setAttribute("aria-pressed", String(button.dataset.question === id));
+  }
+  $("agent-campaign").textContent = selectedCampaign.launch.brand + " · " + selectedCampaign.launch.title;
+  $("campaign-agent").hidden = false;
+}
+
+for (const {id, label} of campaignQuestions) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.question = id;
+  button.textContent = label;
+  button.setAttribute("aria-controls", "agent-answer");
+  button.addEventListener("click", () => showCampaignAnswer(id));
+  $("agent-questions").append(button);
+}
+
 function render() {
   if (!rows.length) return false;
 
@@ -423,6 +462,7 @@ function render() {
       : "Ничего не сохранится без вашего действия";
     $("result-jump").hidden = false;
     drawChart(result, start, end);
+    showCampaignAnswer("trend");
     return true;
   } catch (error) {
     setError(error.message);

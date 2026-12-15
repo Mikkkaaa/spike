@@ -14,6 +14,7 @@ APP_FILES = (
     "index.html",
     "src/app.mjs",
     "src/archive.mjs",
+    "src/campaign-agent.mjs",
     "src/creative.mjs",
     "src/demo-report.mjs",
     "src/search.mjs",
